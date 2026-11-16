@@ -1,4 +1,4 @@
-package Exceptions;
+package Controller;
 
 public class NumeroIncorretoException extends Exception {
     

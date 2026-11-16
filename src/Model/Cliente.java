@@ -1,16 +1,18 @@
-package Usuarios;
+package Model;
 
-import Exceptions.NumeroIncorretoException;
+import Controller.NumeroIncorretoException;
 
 public class Cliente {
 
-    private int codigoCliente;
-    private int ddd;
-    private String numero;
+    protected int codigoCliente;
+    protected int ddd;
+    protected String numero;
     private String telefone;
-
+    
     public Cliente(int codigoCliente, int ddd, String numero) throws NumeroIncorretoException {
         this.codigoCliente = codigoCliente;
+        this.ddd = ddd;
+        this.numero = numero;
         this.telefone = construtorTelefone(ddd, numero);
     }
     
