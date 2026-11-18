@@ -377,7 +377,7 @@ public class novaOs extends javax.swing.JFrame {
 
         getContentPane().add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 250, 1180, 180));
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/plano_de_fundo2.png"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/plano_de_fundo2.png"))); // NOI18N
         getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1230, 670));
 
         jLabel1.setFont(new java.awt.Font("Arial", 1, 18)); // NOI18N
