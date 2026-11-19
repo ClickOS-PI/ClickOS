@@ -15,8 +15,8 @@ public class Servicos {
     }
     
     public int getCodigoDoServico() { return codigoDoServico; }
-    public String descricaoDoServico() { return descricaoDoServico; }
-    public double valorServico() { return valorServico; }
+    public String getDescricaoDoServico() { return descricaoDoServico; }
+    public double getValorServico() { return valorServico; }
     
     public void setCodigoDoServico(int codigoDoServico) { this.codigoDoServico = codigoDoServico; }
     public void setDescricaoDoServico(String descricaoDoServico) { this.descricaoDoServico = descricaoDoServico; }
