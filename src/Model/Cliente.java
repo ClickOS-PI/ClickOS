@@ -2,22 +2,26 @@ package Model;
 
 public abstract class Cliente {
 
-    protected int codigoCliente;
-    protected String ddd;
-    protected String numero;
+    private int codigoDoCliente;
+    private String tipoCliente;
+    private String telefone_DDD;
+    private String telefone_Numero;
     
-    public Cliente(int codigoCliente, String ddd, String numero) {
-        this.ddd = ddd;
-        this.numero = numero;
+    public Cliente(String tipoCliente, String telefone_DDD, String telefone_Numero) {
+        this.tipoCliente = tipoCliente;
+        this.telefone_DDD = telefone_DDD;
+        this.telefone_Numero = telefone_Numero;
     }
     
-    public int getCodigoCliente() { return codigoCliente; }
-    public String ddd() { return ddd; }
-    public String numero() { return numero; }
+    public int getCodigoDoCliente() { return codigoDoCliente; }
+    public String getTipoCliente() { return tipoCliente; }
+    public String getTelefone_DDD() { return telefone_DDD; }
+    public String getTelefone_Numero() { return telefone_Numero; }
     
-    public void setCodigoCliente(int codigoCliente) { this.codigoCliente = codigoCliente; }
-    public void setDDD(String ddd) { this.ddd = ddd; }
-    public void setNumero(String numero) { this.numero = numero; }
+    public void setCodigoDoCliente(int codigoDoCliente) { this.codigoDoCliente = codigoDoCliente; }
+    public void setTipoCliente(String tipoCliente) { this.tipoCliente = tipoCliente; }
+    public void setTelefone_DDD(String telefone_DDD) { this.telefone_DDD = telefone_DDD; }
+    public void setTelefone_Numero(String telefone_Numero) { this.telefone_Numero = telefone_Numero; }
     
     public String getTelefoneFormatado(String ddd, String numero) {
         if (numero == null || numero.length() != 9) {
