@@ -1,6 +1,7 @@
 package Model;
 
 public class Pecas {
+
     private int codigoDaPeca;
     private String nomeDaPeca;
     private double valorUnitario;
