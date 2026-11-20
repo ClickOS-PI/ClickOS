@@ -261,19 +261,19 @@ public class cadastrarEquipamento extends javax.swing.JPanel {
         // TODO add your handling code here:
 
         if (txtTipo.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "O campo Tipo e obrigatorio.");
+            JOptionPane.showMessageDialog(this, "O campo Tipo é obrigatorio.");
             txtTipo.requestFocus();
             return;
         }
 
         if (txtMarca.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "O campo Marca e obrigatorio.");
+            JOptionPane.showMessageDialog(this, "O campo Marca é obrigatorio.");
             txtMarca.requestFocus();
             return;
         }
 
         if (txtModelo.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "O campo Modelo e obrigatorio.");
+            JOptionPane.showMessageDialog(this, "O campo Modelo é obrigatorio.");
             txtModelo.requestFocus();
             return;
         }
