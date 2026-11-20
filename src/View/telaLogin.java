@@ -98,7 +98,7 @@ public class telaLogin extends javax.swing.JFrame {
         getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(1200, 460, 160, 30));
 
         jButton2.setBackground(new java.awt.Color(5, 28, 73));
-        jButton2.setFont(new java.awt.Font("Arial", 1, 15)); // NOI18N
+        jButton2.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("Entrar");
         jButton2.addActionListener(this::jButton2ActionPerformed);
