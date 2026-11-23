@@ -30,7 +30,6 @@ public class OrdemServico {
             Equipamento codigoDoEquipamento, String descricaoDoProblema,
             String avariasNaEntrada, String itensRecebidos, LocalDate dataDePrevisao,
             boolean termoDeRiscoAceito) {
-        this.numeroOS = numeroOS;
         this.codigoDoCliente = codigoDoCliente;
         this.codigoDoEquipamento = codigoDoEquipamento;
         this.descricaoDoProblema = descricaoDoProblema;

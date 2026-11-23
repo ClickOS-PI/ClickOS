@@ -1,31 +1,23 @@
 package Model;
 
-import Controller.NumeroIncorretoException;
-
-public class PessoaJuridica extends Cliente {
-    
+public class PessoaJuridica extends Cliente{
     private String cnpj;
     private String razaoSocial;
-    
-    public PessoaJuridica(int numeroCliente, int ddd, String numero, String cnpj, String razaoSocial) throws NumeroIncorretoException {
-        super(numeroCliente, ddd, numero);
+
+    public PessoaJuridica(String cnpj, String razaoSocial, String tipoCliente, String telefone_DDD, String telefone_Numero) {
+        super(tipoCliente, telefone_DDD, telefone_Numero);
         this.cnpj = cnpj;
         this.razaoSocial = razaoSocial;
     }
     
-    public String getCnpj() {
-        return cnpj;
-    }
+    public String getCNPJ() { return cnpj; }
+    public String getRazaoSocial() { return razaoSocial; }
     
-    public void setCnpj(String cnpj) {
-        this.cnpj = cnpj;
-    }
+    public void setCNPJ(String cnpj) { this.cnpj = cnpj; }
+    public void setRazaoSocial(String razaoSocial) { this.razaoSocial = razaoSocial; }
     
-    public String razaoSocial() {
-        return razaoSocial;
-    }
+    @Override
+    public String getDocumento() { return cnpj; }
     
-    public void razaoSocial(String razaoSocial) {
-        this.razaoSocial = razaoSocial;
-    }
+    public String getNomeExibicao() { return razaoSocial; }
 }
