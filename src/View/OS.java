@@ -107,7 +107,7 @@ public class OS extends javax.swing.JPanel {
 
         jLabel8.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(66, 72, 79));
-        jLabel8.setText("Cliente");
+        jLabel8.setText("Equipamento");
 
         jLabel9.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
