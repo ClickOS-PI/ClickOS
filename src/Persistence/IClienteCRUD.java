@@ -1,13 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package Persistence;
 
-/**
- *
- * @author acher
- */
+import Model.Cliente;
+import java.util.List;
+
 public interface IClienteCRUD {
-    
+    public Cliente consultarPorDocumento(String documento) throws Exception;
+    public List<Cliente> listagemDeClientes() throws Exception;
 }
