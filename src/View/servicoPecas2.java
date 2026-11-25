@@ -67,7 +67,7 @@ public class servicoPecas2 extends javax.swing.JPanel {
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
 
-        setToolTipText("Equipamentos");
+        setToolTipText("Serviços e Peças");
 
         jPanel1.setToolTipText("Cliente");
         jPanel1.setPreferredSize(new java.awt.Dimension(1361, 1361));
