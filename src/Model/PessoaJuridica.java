@@ -4,10 +4,10 @@ public class PessoaJuridica extends Cliente{
     private String cnpj;
     private String razaoSocial;
 
-    public PessoaJuridica(String cnpj, String razaoSocial, String tipoCliente, String telefone_DDD, String telefone_Numero) {
-        super(tipoCliente, telefone_DDD, telefone_Numero);
-        this.cnpj = cnpj;
+    public PessoaJuridica(int codigoDoCliente, String razaoSocial, String cnpj, String telefone_DDD, String telefone_Numero) {
+        super(codigoDoCliente, telefone_DDD, telefone_Numero);
         this.razaoSocial = razaoSocial;
+        this.cnpj = cnpj;
     }
     
     public String getCNPJ() { return cnpj; }
