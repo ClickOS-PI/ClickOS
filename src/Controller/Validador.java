@@ -12,7 +12,7 @@ public class Validador {
         return texto.trim();
     }
 
-    static String opcional(String texto, String mensagem) {
+    static String opcional(String texto) {
         if (texto == null || texto.trim().isEmpty()) {
             return "";
         }

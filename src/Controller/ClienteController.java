@@ -1,6 +1,8 @@
 package Controller;
 
 import Model.Cliente;
+import Model.PessoaFisica;
+import Model.PessoaJuridica;
 import Persistence.IClienteCRUD;
 import java.util.List;
 
@@ -9,6 +11,54 @@ public class ClienteController {
 
     public ClienteController(IClienteCRUD crud) {
         this.crud = crud;
+    }
+    
+    public Cliente incluir(String tipo, String nome, String nomeSocial, String documento,
+    String ddd, String numero) throws Exception {
+        boolean pessoaFisica = tipo.equals("PF");
+        String documentoTemp = validar(pessoaFisica, 0, nome, documento, ddd, numero);
+        
+        Cliente cliente;
+        
+        if (pessoaFisica) {
+            cliente = new PessoaFisica(0, nome.trim(), Validador.opcional(nomeSocial), documentoTemp, ddd.trim(), numero.trim());
+        } else {
+            cliente = new PessoaJuridica(0, nome.trim(), documentoTemp, ddd.trim(), numero.trim());
+        }
+        
+        crud.incluir(cliente);
+        
+        return cliente;
+    }
+    
+    public void alterar(Cliente cliente, String nome, String nomeSocial, String documento,
+            String ddd, String numero) throws Exception {
+        boolean pessoaFisica = cliente instanceof PessoaFisica;
+        String documentoTemp = validar(pessoaFisica, 0, nome, documento, ddd, numero);
+        
+        if (pessoaFisica) {
+            PessoaFisica pf = (PessoaFisica) cliente;
+            
+            pf.setNomeCompleto(nome.trim());
+            pf.setNomeCompleto(Validador.opcional(nomeSocial));
+            pf.setCPF(documentoTemp);
+        } else {
+            PessoaJuridica pj = (PessoaJuridica) cliente;
+            
+            pj.setRazaoSocial(nome.trim());
+            pj.setCNPJ(documentoTemp);
+        }
+        
+        cliente.setTelefone_DDD(ddd.trim());
+        cliente.setTelefone_Numero(numero.trim());
+        
+        crud.alterar(cliente);
+    }
+    
+    public List<Cliente> buscar(String termo) throws Exception {
+        Validador.obrigatorio(termo, "Digite um nome, CPF, CNPJ ou telefone para buscar.");
+        
+        return crud.buscar(termo);
     }
     
     public List<Cliente> listar() throws Exception {

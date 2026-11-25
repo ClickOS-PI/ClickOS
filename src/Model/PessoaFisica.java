@@ -5,17 +5,12 @@ public class PessoaFisica extends Cliente {
     private String nomeCompleto;
     private String nomeSocial;
 
-    public PessoaFisica(String cpf, String nomeCompleto, String nomeSocial, String tipoCliente, String telefone_DDD, String telefone_Numero) {
-        super(tipoCliente, telefone_DDD, telefone_Numero);
+    public PessoaFisica(int codigoDoCliente, String nomeCompleto, String nomeSocial, 
+            String cpf, String telefone_DDD, String telefone_Numero) {
+        super(codigoDoCliente, telefone_DDD, telefone_Numero);
         this.cpf = cpf;
         this.nomeCompleto = nomeCompleto;
         this.nomeSocial = nomeSocial;
-    }
-    
-    public PessoaFisica(String cpf, String nomeCompleto, String tipoCliente, String telefone_DDD, String telefone_Numero) {
-        super(tipoCliente, telefone_DDD, telefone_Numero);
-        this.cpf = cpf;
-        this.nomeCompleto = nomeCompleto;
     }
     
     public String getCPF() { return cpf; }

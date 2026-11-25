@@ -3,23 +3,20 @@ package Model;
 public abstract class Cliente {
 
     private int codigoDoCliente;
-    private String tipoCliente;
     private String telefone_DDD;
     private String telefone_Numero;
     
-    public Cliente(String tipoCliente, String telefone_DDD, String telefone_Numero) {
-        this.tipoCliente = tipoCliente;
+    public Cliente(int codigoDoCliente, String telefone_DDD, String telefone_Numero) {
+        this.codigoDoCliente = codigoDoCliente;
         this.telefone_DDD = telefone_DDD;
         this.telefone_Numero = telefone_Numero;
     }
     
     public int getCodigoDoCliente() { return codigoDoCliente; }
-    public String getTipoCliente() { return tipoCliente; }
     public String getTelefone_DDD() { return telefone_DDD; }
     public String getTelefone_Numero() { return telefone_Numero; }
     
     public void setCodigoDoCliente(int codigoDoCliente) { this.codigoDoCliente = codigoDoCliente; }
-    public void setTipoCliente(String tipoCliente) { this.tipoCliente = tipoCliente; }
     public void setTelefone_DDD(String telefone_DDD) { this.telefone_DDD = telefone_DDD; }
     public void setTelefone_Numero(String telefone_Numero) { this.telefone_Numero = telefone_Numero; }
     
