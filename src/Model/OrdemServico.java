@@ -17,21 +17,21 @@ public class OrdemServico {
     private LocalDate dataDeConclusao;
     private String avariasNaEntrada;
     private String itensRecebidos;
-    private String status;
+    private String status = ORCAMENTO;
     private String descricaoDoProblema;
     private double valorEstimado;
     private boolean termoDeRiscoAceito = false;
-    private Cliente codigoDoCliente;
-    private Equipamento codigoDoEquipamento;
+    private Cliente cliente;
+    private Equipamento equipamento;
     private List<ServicoOS> servicos = new ArrayList<>();
     private List<PecaOS> pecas = new ArrayList<>();
     
-    public OrdemServico(int numeroOS, Cliente codigoDoCliente, 
-            Equipamento codigoDoEquipamento, String descricaoDoProblema,
+    public OrdemServico(int numeroOS, Cliente cliente, 
+            Equipamento equipamento, String descricaoDoProblema,
             String avariasNaEntrada, String itensRecebidos, LocalDate dataDePrevisao,
             boolean termoDeRiscoAceito) {
-        this.codigoDoCliente = codigoDoCliente;
-        this.codigoDoEquipamento = codigoDoEquipamento;
+        this.cliente = cliente;
+        this.equipamento = equipamento;
         this.descricaoDoProblema = descricaoDoProblema;
         this.avariasNaEntrada = avariasNaEntrada;
         this.itensRecebidos = itensRecebidos;
@@ -51,8 +51,8 @@ public class OrdemServico {
     public String getDescricaoDoProblema() { return descricaoDoProblema; }
     public double getValorEstimado() { return valorEstimado; }
     public boolean getTermoDeRiscoAceito() { return termoDeRiscoAceito; }
-    public Cliente getCodigoDoCliente() { return codigoDoCliente; }
-    public Equipamento getCodigoDoEquipamento() { return codigoDoEquipamento; }
+    public Cliente getCliente() { return cliente; }
+    public Equipamento getEquipamento() { return equipamento; }
     public List<ServicoOS> getServicos() { return servicos; }
     public List<PecaOS> getPecas() { return pecas; }
     
@@ -66,8 +66,8 @@ public class OrdemServico {
     public void setDescricaoDoProblema(String descricaoDoProblema) { this.descricaoDoProblema = descricaoDoProblema; }
     public void setValorEstimado(double valorEstimado) { this.valorEstimado = valorEstimado; }
     public void setTermoDeRiscoAceito(boolean termoDeRiscoAceito) { this.termoDeRiscoAceito = termoDeRiscoAceito; }
-    public void setCodigoDoCliente(Cliente codigoDoCliente) { this.codigoDoCliente = codigoDoCliente; }
-    public void setCodigoDoEquipamento(Equipamento codigoDoEquipamento) { this.codigoDoEquipamento = codigoDoEquipamento; }
+    public void setCliente(Cliente cliente) { this.cliente = cliente; }
+    public void setEquipamento(Equipamento equipamento) { this.equipamento = equipamento; }
     public void setServicos(List<ServicoOS> servicos) { this.servicos = servicos; }
     public void setPecas(List<PecaOS> pecas) { this.pecas = pecas; }
     
@@ -83,7 +83,7 @@ public class OrdemServico {
         double total = 0;
         
         for(ServicoOS servico : servicos) {
-            total += servico.getCodigoDoServico().getValorServico();
+            total += servico.getServico().getValorServico();
         }
         
         return total;
