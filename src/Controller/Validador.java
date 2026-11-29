@@ -11,6 +11,12 @@ public class Validador {
 
         return texto.trim();
     }
+    
+    static void selecionado(Object objeto, String mensagem) {
+        if (objeto == null) {
+            throw new IllegalArgumentException(mensagem);
+        }
+    }
 
     static String opcional(String texto) {
         if (texto == null || texto.trim().isEmpty()) {
