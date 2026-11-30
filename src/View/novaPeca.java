@@ -91,7 +91,7 @@ public class novaPeca extends javax.swing.JPanel {
 
         jLabel8.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(66, 72, 79));
-        jLabel8.setText("Descrição da peça");
+        jLabel8.setText("Descrição da peça *");
 
         txtNome.setBackground(new java.awt.Color(255, 255, 255));
         txtNome.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
