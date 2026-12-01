@@ -4,7 +4,6 @@
  */
 package View;
 
-
 /**
  *
  * @author Aluno
@@ -34,6 +33,23 @@ public class cliente extends javax.swing.JPanel {
 
     public cliente() {
         initComponents();
+        addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent e) {
+                carregarTabelas();
+            }
+
+            public void ancestorRemoved(javax.swing.event.AncestorEvent e) {
+            }
+
+            public void ancestorMoved(javax.swing.event.AncestorEvent e) {
+            }
+        });
+        jTable1.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                carregarOrdensDoSelecionado();
+            }
+        });
+        configurarNavegacao();
         buttonGroup1.clearSelection();
 
     }
@@ -309,9 +325,50 @@ public class cliente extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarCliente1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarCliente1ActionPerformed
-        // TODO add your handling code here:
+        Navegador.abrir(new cadastrarCliente()); // + Novo cliente
     }//GEN-LAST:event_btnSalvarCliente1ActionPerformed
 
+    private void configurarNavegacao() {
+        jButton9.addActionListener(evt -> Navegador.abrir(new OS()));               // Abrir OS selecionada
+        jButton10.addActionListener(evt -> Navegador.irPara(new ordemServico()));   // Ver todas as ordens de serviço
+    }
+
+    private java.util.List<Model.Cliente> clientesExibidos = new java.util.ArrayList<>();
+
+    private void carregarTabelas() {
+        clientesExibidos = new java.util.ArrayList<>(Controller.Sistema.clientes().listar());
+        javax.swing.table.DefaultTableModel m = new javax.swing.table.DefaultTableModel(
+                new String[]{"Nome / Razão social", "Telefone"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int col) {
+                return false;
+            }
+        };
+        for (Model.Cliente c : clientesExibidos) {
+            m.addRow(new Object[]{c.getNomeExibicao(),
+                c.getTelefoneFormatado(c.getTelefone_DDD(), c.getTelefone_Numero())});
+        }
+        jTable1.setModel(m);
+        carregarOrdensDoSelecionado();
+    }
+
+    private void carregarOrdensDoSelecionado() {
+        javax.swing.table.DefaultTableModel m = new javax.swing.table.DefaultTableModel(
+                new String[]{"OS", "Abertura", "Status"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int col) {
+                return false;
+            }
+        };
+        int linha = jTable1.getSelectedRow();
+        if (linha >= 0 && linha < clientesExibidos.size()) {
+            java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+            for (Model.OrdemServico os : Controller.Sistema.ordens().doCliente(clientesExibidos.get(linha))) {
+                m.addRow(new Object[]{os.getNumeroFormatado(), os.getDataDeAbertura().format(fmt), os.getStatus()});
+            }
+        }
+        jTable2.setModel(m);
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSalvarCliente1;

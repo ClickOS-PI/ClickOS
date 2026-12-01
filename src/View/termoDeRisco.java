@@ -177,9 +177,7 @@ public class termoDeRisco extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
-        // TODO add your handling code here:
-
-        
+        Navegador.voltar(); // Voltar à ordem
     }//GEN-LAST:event_btnVoltarActionPerformed
 
 

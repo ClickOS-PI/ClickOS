@@ -12,6 +12,8 @@ public class Servicos {
 
     public Servicos(double valorServico) {
         this.valorServico = valorServico;
+       
+        
     }
     
     public int getCodigoDoServico() { return codigoDoServico; }

@@ -4,8 +4,6 @@
  */
 package View;
 
-
-
 /**
  *
  * @author Aluno
@@ -35,6 +33,17 @@ public class equipamentos extends javax.swing.JPanel {
 
     public equipamentos() {
         initComponents();
+        addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent e) {
+                carregarTabela();
+            }
+
+            public void ancestorRemoved(javax.swing.event.AncestorEvent e) {
+            }
+
+            public void ancestorMoved(javax.swing.event.AncestorEvent e) {
+            }
+        });
         buttonGroup1.clearSelection();
         jTableTabela.setFillsViewportHeight(true);
 
@@ -223,9 +232,23 @@ public class equipamentos extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarCliente1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarCliente1ActionPerformed
-        // TODO add your handling code here:
+        Navegador.abrir(new cadastrarEquipamento()); // + Novo equipamento
     }//GEN-LAST:event_btnSalvarCliente1ActionPerformed
 
+    private void carregarTabela() {
+        javax.swing.table.DefaultTableModel m = new javax.swing.table.DefaultTableModel(
+                new String[]{"Equipamento", "No de série", "Solicitante na OS"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int col) {
+                return false;
+            }
+        };
+        for (Model.Equipamento e : Controller.Sistema.equipamentos().listar()) {
+            String serie = e.getNumeroDeSerie() == null || e.getNumeroDeSerie().isBlank() ? "-" : e.getNumeroDeSerie();
+            m.addRow(new Object[]{e.toString(), serie, Controller.Sistema.ordens().solicitanteDo(e)});
+        }
+        jTableTabela.setModel(m);
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSalvarCliente1;

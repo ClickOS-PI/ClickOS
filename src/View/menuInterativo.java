@@ -9,24 +9,41 @@ package View;
  * @author Aluno
  */
 public class menuInterativo extends javax.swing.JPanel {
+
     public static void main(String[] args) {
-    java.awt.EventQueue.invokeLater(new Runnable() {
-        public void run() {
-            javax.swing.JFrame frame = new javax.swing.JFrame("Menu Interativo");
-            frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
-            frame.getContentPane().add(new menuInterativo());
-            frame.pack();
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
-        }
-    });
-}
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                javax.swing.JFrame frame = new javax.swing.JFrame("Menu Interativo");
+                frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
+                frame.getContentPane().add(new menuInterativo());
+                frame.pack();
+                frame.setLocationRelativeTo(null);
+                frame.setVisible(true);
+            }
+        });
+    }
+
     /**
      * Creates new form menuInterativo
      */
     public menuInterativo() {
         initComponents();
-        
+
+        // jPanel2 é a área branca à direita: aqui as telas são trocadas
+        jPanel2.setLayout(new java.awt.BorderLayout());
+
+        jButton1
+                .addActionListener(evt -> Navegador.irPara(new painelAtendimento()));
+    }
+
+    public void mostrarTela(javax.swing.JPanel tela) {
+        javax.swing.JScrollPane rolagem = new javax.swing.JScrollPane(tela);
+        rolagem.setBorder(null);
+        rolagem.getVerticalScrollBar().setUnitIncrement(16);
+        jPanel2.removeAll();
+        jPanel2.add(rolagem, java.awt.BorderLayout.CENTER);
+        jPanel2.revalidate();
+        jPanel2.repaint();
     }
 
     /**
@@ -174,23 +191,23 @@ public class menuInterativo extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+        Navegador.irPara(new ordemServico());
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        // TODO add your handling code here:
+        Navegador.irPara(new cliente());
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        // TODO add your handling code here:
+        Navegador.irPara(new equipamentos());
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-        // TODO add your handling code here:
+        Navegador.emDesenvolvimento(this, "Serviços e peças");
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
-        // TODO add your handling code here:
+        Navegador.emDesenvolvimento(this, "Técnicos");
     }//GEN-LAST:event_jButton7ActionPerformed
 
 

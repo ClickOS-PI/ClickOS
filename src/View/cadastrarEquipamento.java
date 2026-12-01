@@ -35,6 +35,7 @@ public class cadastrarEquipamento extends javax.swing.JPanel {
 
     public cadastrarEquipamento() {
         initComponents();
+        configurarNavegacao();
     }
 
     /**
@@ -260,29 +261,28 @@ public class cadastrarEquipamento extends javax.swing.JPanel {
     private void btnSalvarEquipamentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarEquipamentoActionPerformed
         // TODO add your handling code here:
 
-        if (txtTipo.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "O campo Tipo e obrigatorio.");
-            txtTipo.requestFocus();
+        try {
+            Controller.Sistema.equipamentos().cadastrar(
+                    txtTipo.getText(), txtMarca.getText(), txtModelo.getText(),
+                    txtTelefone.getText());
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
             return;
         }
-
-        if (txtMarca.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "O campo Marca e obrigatorio.");
-            txtMarca.requestFocus();
-            return;
-        }
-
-        if (txtModelo.getText().trim().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "O campo Modelo e obrigatorio.");
-            txtModelo.requestFocus();
-            return;
-        }
+        txtTipo.setText("");
+        txtMarca.setText("");
+        txtModelo.setText("");
+        txtTelefone.setText("");
+        Navegador.voltar();
     }//GEN-LAST:event_btnSalvarEquipamentoActionPerformed
 
     private void txtMarcaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtMarcaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtMarcaActionPerformed
 
+    private void configurarNavegacao() {
+        btnVoltar.addActionListener(evt -> Navegador.voltar());
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSalvarEquipamento;

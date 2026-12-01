@@ -14,30 +14,28 @@ public class painelAtendimento extends javax.swing.JPanel {
      * Creates new form NewJPanel
      */
     public static void main(String[] args) {
-    java.awt.EventQueue.invokeLater(new Runnable() {
-        public void run() {
-            javax.swing.JFrame frame = new javax.swing.JFrame("Painel de Atendimento");
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                javax.swing.JFrame frame = new javax.swing.JFrame("Painel de Atendimento");
 
-            frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
+                frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
 
-            painelAtendimento painel = new painelAtendimento();
+                painelAtendimento painel = new painelAtendimento();
 
-            frame.setContentPane(painel);
-            frame.setSize(1200, 700);
-            frame.setMinimumSize(new java.awt.Dimension(1000, 600));
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
-        }
-    });
-}
+                frame.setContentPane(painel);
+                frame.setSize(1200, 700);
+                frame.setMinimumSize(new java.awt.Dimension(1000, 600));
+                frame.setLocationRelativeTo(null);
+                frame.setVisible(true);
+            }
+        });
+    }
+
     public painelAtendimento() {
         initComponents();
-        
-       
-        
+        configurarNavegacao();
+
     }
-    
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -309,6 +307,10 @@ public class painelAtendimento extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void configurarNavegacao() {
+        jButton1.addActionListener(evt -> Navegador.irPara(new ordemServico())); 
+        jButton2.addActionListener(evt -> Navegador.irPara(new cliente()));      // Consultar clientes
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel cardOrdensCadastradas1;

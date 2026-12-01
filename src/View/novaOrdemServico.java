@@ -35,6 +35,18 @@ public class novaOrdemServico extends javax.swing.JPanel {
 
     public novaOrdemServico() {
         initComponents();
+        addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent e) {
+                carregarCombos();
+            }
+
+            public void ancestorRemoved(javax.swing.event.AncestorEvent e) {
+            }
+
+            public void ancestorMoved(javax.swing.event.AncestorEvent e) {
+            }
+        });
+        configurarNavegacao();
 
     }
 
@@ -64,8 +76,6 @@ public class novaOrdemServico extends javax.swing.JPanel {
         jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jTextField1 = new javax.swing.JTextField();
-        jDateChooser3 = new com.toedter.calendar.JDateChooser();
-        jDateChooser4 = new com.toedter.calendar.JDateChooser();
         jPanel5 = new javax.swing.JPanel();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
@@ -103,11 +113,9 @@ public class novaOrdemServico extends javax.swing.JPanel {
         jLabel3.setForeground(new java.awt.Color(66, 72, 79));
         jLabel3.setText("Cliente e Equipamento");
 
-        jComboBox1.setBackground(new java.awt.Color(255, 255, 255));
         jComboBox1.setForeground(new java.awt.Color(66, 72, 79));
         jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione equipamento..." }));
 
-        jButton4.setBackground(new java.awt.Color(255, 255, 255));
         jButton4.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jButton4.setForeground(new java.awt.Color(66, 72, 79));
         jButton4.setText("Cadastrar cliente");
@@ -120,11 +128,9 @@ public class novaOrdemServico extends javax.swing.JPanel {
         jLabel6.setForeground(new java.awt.Color(66, 72, 79));
         jLabel6.setText("Equipamento*");
 
-        jComboBox2.setBackground(new java.awt.Color(255, 255, 255));
         jComboBox2.setForeground(new java.awt.Color(66, 72, 79));
         jComboBox2.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione um cliente..." }));
 
-        jButton5.setBackground(new java.awt.Color(255, 255, 255));
         jButton5.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jButton5.setForeground(new java.awt.Color(66, 72, 79));
         jButton5.setText("Novo equipamento");
@@ -180,6 +186,7 @@ public class novaOrdemServico extends javax.swing.JPanel {
         jButton3.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jButton3.setForeground(new java.awt.Color(255, 255, 255));
         jButton3.setText("+ Nova OS");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
@@ -217,12 +224,8 @@ public class novaOrdemServico extends javax.swing.JPanel {
                             .addComponent(jLabel8))
                         .addContainerGap(94, Short.MAX_VALUE))
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jDateChooser4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addGroup(jPanel4Layout.createSequentialGroup()
-                                .addComponent(jDateChooser3, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(20, 20, 20)
-                                .addComponent(jTextField1)))
+                        .addGap(208, 208, 208)
+                        .addComponent(jTextField1)
                         .addGap(8, 8, 8))))
         );
         jPanel4Layout.setVerticalGroup(
@@ -235,13 +238,9 @@ public class novaOrdemServico extends javax.swing.JPanel {
                     .addComponent(jLabel7)
                     .addComponent(jLabel9))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 35, Short.MAX_VALUE)
-                    .addComponent(jDateChooser3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel8)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jDateChooser4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -256,7 +255,6 @@ public class novaOrdemServico extends javax.swing.JPanel {
         jLabel11.setForeground(new java.awt.Color(66, 72, 79));
         jLabel11.setText("Relato do cliente *");
 
-        jTextArea1.setBackground(new java.awt.Color(255, 255, 255));
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
         jTextArea1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
@@ -300,7 +298,6 @@ public class novaOrdemServico extends javax.swing.JPanel {
         jLabel13.setForeground(new java.awt.Color(66, 72, 79));
         jLabel13.setText("Registre aqui as condições físicas na entrada *");
 
-        jTextArea2.setBackground(new java.awt.Color(255, 255, 255));
         jTextArea2.setColumns(20);
         jTextArea2.setRows(5);
         jTextArea2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
@@ -344,7 +341,6 @@ public class novaOrdemServico extends javax.swing.JPanel {
         jLabel15.setForeground(new java.awt.Color(66, 72, 79));
         jLabel15.setText("Registre o que foi entregue com o aparelho *");
 
-        jTextArea3.setBackground(new java.awt.Color(255, 255, 255));
         jTextArea3.setColumns(20);
         jTextArea3.setRows(5);
         jTextArea3.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
@@ -390,7 +386,6 @@ public class novaOrdemServico extends javax.swing.JPanel {
         btnSalvarOS.setText("Salvar OS");
         btnSalvarOS.addActionListener(this::btnSalvarOSActionPerformed);
 
-        jButton7.setBackground(new java.awt.Color(255, 255, 255));
         jButton7.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jButton7.setForeground(new java.awt.Color(66, 72, 79));
         jButton7.setText("Cancelar");
@@ -467,7 +462,7 @@ public class novaOrdemServico extends javax.swing.JPanel {
                     .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                         .addComponent(btnSalvarOS, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(485, Short.MAX_VALUE))
+                .addContainerGap(493, Short.MAX_VALUE))
         );
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1370, 1370));
@@ -496,8 +491,70 @@ public class novaOrdemServico extends javax.swing.JPanel {
             jrbTermoRisco.requestFocus();
             return;
         }
+        int iCliente = jComboBox2.getSelectedIndex() - 1;
+        int iEquip = jComboBox1.getSelectedIndex() - 1;
+        try {
+            Controller.Sistema.ordens().abrir(
+                    iCliente >= 0 && iCliente < clientesCombo.size() ? clientesCombo.get(iCliente) : null,
+                    iEquip >= 0 && iEquip < equipamentosCombo.size() ? equipamentosCombo.get(iEquip) : null,
+                    jTextArea1.getText(), jTextArea2.getText(), jTextArea3.getText(),
+                    null,
+                    jrbTermoRisco.isSelected());
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage(), "Atencao", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        Navegador.irPara(new ordemServico());
     }//GEN-LAST:event_btnSalvarOSActionPerformed
 
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void configurarNavegacao() {
+        jButton4.addActionListener(evt -> Navegador.abrir(new cadastrarCliente()));          // Cadastrar cliente
+        jButton5.addActionListener(evt -> Navegador.abrir(new cadastrarEquipamento()));      // Novo equipamento
+        jButton7.addActionListener(evt -> Navegador.abrir(new descartarOrdemServico()));     // Cancelar
+
+        // "Ler termo de risco" é um JLabel, então usamos clique do mouse
+        jLabel16.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel16.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Navegador.abrir(new termoDeRisco());
+            }
+        });
+    }
+
+    private final java.util.List<Model.Cliente> clientesCombo = new java.util.ArrayList<>();
+    private final java.util.List<Model.Equipamento> equipamentosCombo = new java.util.ArrayList<>();
+
+    private void carregarCombos() {
+        int selCliente = jComboBox2.getSelectedIndex();
+        int selEquip = jComboBox1.getSelectedIndex();
+
+        clientesCombo.clear();
+        clientesCombo.addAll(Controller.Sistema.clientes().listar());
+        javax.swing.DefaultComboBoxModel<String> mc = new javax.swing.DefaultComboBoxModel<>();
+        mc.addElement("Selecione um cliente...");
+        for (Model.Cliente c : clientesCombo) {
+            mc.addElement(c.getNomeExibicao() + " - " + c.getDocumento());
+        }
+        jComboBox2.setModel(mc);
+
+        equipamentosCombo.clear();
+        equipamentosCombo.addAll(Controller.Sistema.equipamentos().listar());
+        javax.swing.DefaultComboBoxModel<String> me = new javax.swing.DefaultComboBoxModel<>();
+        me.addElement("Selecione equipamento...");
+        for (Model.Equipamento e : equipamentosCombo) {
+            me.addElement(e.toString());
+        }
+        jComboBox1.setModel(me);
+
+        jComboBox2.setSelectedIndex(selCliente >= 0 && selCliente < mc.getSize() ? selCliente : 0);
+        jComboBox1.setSelectedIndex(selEquip >= 0 && selEquip < me.getSize() ? selEquip : 0);
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSalvarOS;
@@ -507,8 +564,6 @@ public class novaOrdemServico extends javax.swing.JPanel {
     private javax.swing.JButton jButton7;
     private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JComboBox<String> jComboBox2;
-    private com.toedter.calendar.JDateChooser jDateChooser3;
-    private com.toedter.calendar.JDateChooser jDateChooser4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;

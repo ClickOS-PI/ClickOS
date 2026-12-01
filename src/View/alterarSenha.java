@@ -15,7 +15,8 @@ public class alterarSenha extends javax.swing.JPanel {
      */
     public alterarSenha() {
         initComponents();
-        
+        configurarNavegacao();
+
     }
 
     /**
@@ -140,6 +141,39 @@ public class alterarSenha extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_jPasswordField3ActionPerformed
 
+    private void configurarNavegacao() {
+        jButton1.addActionListener(evt -> salvar());
+        jButton2.addActionListener(evt -> limpar());
+    }
+
+    private void salvar() {
+        // jPasswordField1 = senha atual, jPasswordField3 = nova senha, jPasswordField2 = confirmar
+        String atual = new String(jPasswordField1.getPassword());
+        String nova = new String(jPasswordField3.getPassword());
+        String confirmar = new String(jPasswordField2.getPassword());
+
+        try {
+            Controller.Sistema.login().alterarSenha(atual, nova, confirmar);
+        } catch (IllegalArgumentException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, ex.getMessage(),
+                    "Atenção", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        javax.swing.JOptionPane.showMessageDialog(this, "Senha alterada com sucesso.",
+                "Sucesso", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+
+        java.awt.Window janela = javax.swing.SwingUtilities.getWindowAncestor(this);
+        if (janela instanceof javax.swing.JDialog) {
+            janela.dispose();
+        }
+    }
+
+    private void limpar() {
+        jPasswordField1.setText("");
+        jPasswordField2.setText("");
+        jPasswordField3.setText("");
+        jPasswordField1.requestFocus();
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
@@ -165,4 +199,3 @@ public class alterarSenha extends javax.swing.JPanel {
         });
     }
 }
-

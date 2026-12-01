@@ -14,30 +14,39 @@ public class ordemServico extends javax.swing.JPanel {
      * Creates new form NewJPanel
      */
     public static void main(String[] args) {
-    java.awt.EventQueue.invokeLater(new Runnable() {
-        public void run() {
-            javax.swing.JFrame frame = new javax.swing.JFrame("Painel de Atendimento");
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                javax.swing.JFrame frame = new javax.swing.JFrame("Painel de Atendimento");
 
-            frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
+                frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
 
-            ordemServico painel = new ordemServico();
+                ordemServico painel = new ordemServico();
 
-            frame.setContentPane(painel);
-            frame.setSize(1200, 700);
-            frame.setMinimumSize(new java.awt.Dimension(1000, 600));
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
-        }
-    });
-}
+                frame.setContentPane(painel);
+                frame.setSize(1200, 700);
+                frame.setMinimumSize(new java.awt.Dimension(1000, 600));
+                frame.setLocationRelativeTo(null);
+                frame.setVisible(true);
+            }
+        });
+    }
+
     public ordemServico() {
         initComponents();
-        
-       
-        
+        addAncestorListener(new javax.swing.event.AncestorListener() {
+            public void ancestorAdded(javax.swing.event.AncestorEvent e) {
+                carregarTabela();
+            }
+
+            public void ancestorRemoved(javax.swing.event.AncestorEvent e) {
+            }
+
+            public void ancestorMoved(javax.swing.event.AncestorEvent e) {
+            }
+        });
+        configurarNavegacao();
+
     }
-    
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -223,6 +232,27 @@ public class ordemServico extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void configurarNavegacao() {
+        jButton3.addActionListener(evt -> Navegador.abrir(new novaOrdemServico())); // + Nova OS
+        jButton2.addActionListener(evt -> Navegador.abrir(new OS()));               // Abrir OS selecionada
+        // TODO: quando a tabela tiver dados reais, passar a OS da linha selecionada para a tela OS
+    }
+
+    private void carregarTabela() {
+        javax.swing.table.DefaultTableModel m = new javax.swing.table.DefaultTableModel(
+                new String[]{"Nº da OS", "Cliente", "Equipamento", "Abertura", "Status"}, 0) {
+            @Override
+            public boolean isCellEditable(int row, int col) {
+                return false;
+            }
+        };
+        java.time.format.DateTimeFormatter fmt = java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        for (Model.OrdemServico os : Controller.Sistema.ordens().listar()) {
+            m.addRow(new Object[]{os.getNumeroFormatado(), os.getCliente().getNomeExibicao(),
+                os.getEquipamento().toString(), os.getDataDeAbertura().format(fmt), os.getStatus()});
+        }
+        jTable1.setModel(m);
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

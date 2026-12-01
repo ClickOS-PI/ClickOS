@@ -35,6 +35,7 @@ public class descartarOrdemServico extends javax.swing.JPanel {
 
     public descartarOrdemServico() {
         initComponents();
+        configurarNavegacao();
         buttonGroup1.clearSelection();
 
     }
@@ -181,10 +182,12 @@ public class descartarOrdemServico extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarClienteActionPerformed
-        // TODO add your handling code here:
-        
+        Navegador.irPara(new ordemServico()); // Descartar e voltar
     }//GEN-LAST:event_btnSalvarClienteActionPerformed
 
+    private void configurarNavegacao() {
+        jButton7.addActionListener(evt -> Navegador.voltar()); 
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSalvarCliente;

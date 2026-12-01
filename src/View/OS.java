@@ -35,6 +35,7 @@ public class OS extends javax.swing.JPanel {
 
     public OS() {
         initComponents();
+        configurarNavegacao();
         buttonGroup1.clearSelection();
 
     }
@@ -427,14 +428,17 @@ public class OS extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarClienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarClienteActionPerformed
-        // TODO add your handling code here:
-        
+        Navegador.emDesenvolvimento(this, "Serviços e peças da OS");
     }//GEN-LAST:event_btnSalvarClienteActionPerformed
 
     private void btnSalvarCliente1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarCliente1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_btnSalvarCliente1ActionPerformed
 
+    private void configurarNavegacao() {
+        jButton1.addActionListener(evt -> Navegador.abrir(new concluirOs()));        // Concluída
+        jButton8.addActionListener(evt -> Navegador.irPara(new ordemServico()));     // Voltar para ordens de serviço
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnSalvarCliente;

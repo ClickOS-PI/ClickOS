@@ -9,7 +9,7 @@ package View;
  * @author Gabi
  */
 public class telaLogin extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(telaLogin.class.getName());
 
     /**
@@ -17,6 +17,14 @@ public class telaLogin extends javax.swing.JFrame {
      */
     public telaLogin() {
         initComponents();
+
+        jLabel7.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel7.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                Navegador.abrirAlterarSenha(telaLogin.this);
+            }
+        });
     }
 
     /**
@@ -106,14 +114,27 @@ public class telaLogin extends javax.swing.JFrame {
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/planoFundo1.jpeg"))); // NOI18N
         jLabel2.setText("jLabel2");
-        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1550, -1));
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1470, -1));
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        // TODO add your handling code here:
+        String usuario = jTextField2.getText().trim(); 
+        String senha = jTextField1.getText().trim();   
+
+        if (usuario.isEmpty() || senha.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Informe usuário e senha.",
+                    "Login", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        if (!Controller.Sistema.login().autenticar(usuario, senha)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Usuário ou senha incorretos.",
+                    "Login", javax.swing.JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+        Navegador.abrirSistema(this);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
