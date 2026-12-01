@@ -29,11 +29,7 @@ public class menuInterativo extends javax.swing.JPanel {
     public menuInterativo() {
         initComponents();
 
-        // jPanel2 é a área branca à direita: aqui as telas são trocadas
-        jPanel2.setLayout(new java.awt.BorderLayout());
-
-        jButton1
-                .addActionListener(evt -> Navegador.irPara(new painelAtendimento()));
+        
     }
 
     public void mostrarTela(javax.swing.JPanel tela) {
@@ -191,23 +187,23 @@ public class menuInterativo extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        Navegador.irPara(new ordemServico());
+        
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        Navegador.irPara(new cliente());
+       
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        Navegador.irPara(new equipamentos());
+        
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void jButton6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton6ActionPerformed
-        Navegador.emDesenvolvimento(this, "Serviços e peças");
+        
     }//GEN-LAST:event_jButton6ActionPerformed
 
     private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton7ActionPerformed
-        Navegador.emDesenvolvimento(this, "Técnicos");
+        
     }//GEN-LAST:event_jButton7ActionPerformed
 
 
