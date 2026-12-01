@@ -10,9 +10,17 @@ import java.util.List;
 import Model.Pecas;
 
 public class PecasDAO implements IPecasCRUD {
+    
+    private static final String COLUNAS = "codigoDaPeca, nomeDaPeca, descricaoDaPeca, valorUnitario";
+    
     @Override
     public void incluir(Pecas objPeca) throws Exception {
-        String sql = "INSERT INTO Pecas (nomeDaPeca, descricaoDaPeca, valorUnitario) VALUES (?, ?, ?) RETURNING codigoDaPeca";
+        String sql = "INSERT INTO Pecas("
+                   + "nomeDaPeca, "
+                   + "descricaoDaPeca, "
+                   + "valorUnitario) "
+                   + "VALUES (?, ?, ?) "
+                   + "RETURNING codigoDaPeca";
         
         try (Connection conexao = ConexaoBD.getConexao();
              PreparedStatement ps = conexao.prepareStatement(sql)) {
@@ -33,7 +41,9 @@ public class PecasDAO implements IPecasCRUD {
     
     @Override
     public void alterar(Pecas objPeca) throws Exception {
-        String sql = "UPDATE Pecas SET nomeDaPeca = ?, descricaoDaPeca = ?, valorUnitario = ? WHERE codigoDaPeca = ?";
+        String sql = "UPDATE Pecas "
+                   + "SET nomeDaPeca = ?, descricaoDaPeca = ?, valorUnitario = ? "
+                   + "WHERE codigoDaPeca = ?";
         
         try (Connection conexao = ConexaoBD.getConexao();
              PreparedStatement ps = conexao.prepareStatement(sql)) {
@@ -53,7 +63,8 @@ public class PecasDAO implements IPecasCRUD {
     
     @Override
     public Pecas consultar(int codigo) throws Exception {
-        List<Pecas> achadas = selecionar("SELECT codigoDaPeca, nomeDaPeca, descricaoDaPeca, valorUnitario FROM Pecas WHERE codigoDaPeca = ?", codigo);
+        List<Pecas> achadas = selecionar("SELECT " + COLUNAS + " FROM Pecas "
+                                        + "WHERE codigoDaPeca = ?", codigo);
         
         if (achadas.isEmpty()) {
             throw new Exception("Peça não existe no banco.");
@@ -64,13 +75,15 @@ public class PecasDAO implements IPecasCRUD {
     
     @Override
     public List<Pecas> buscar(String nome) throws Exception {
-        return selecionar("SELECT codigoDaPeca, nomeDaPeca, descricaoDaPeca, valorUnitario FROM Pecas "
-                        + "WHERE nomeDaPeca ILIKE ? ORDER BY codigoDaPeca", "%" + nome.trim() + "%");
+        return selecionar("SELECT " + COLUNAS + " FROM Pecas "
+                         + "WHERE nomeDaPeca ILIKE ? "
+                         + "ORDER BY codigoDaPeca", "%" + nome.trim() + "%");
     }
     
     @Override
     public List<Pecas> listagemDePecas() throws Exception {
-        return selecionar("SELECT codigoDaPeca, nomeDaPeca, descricaoDaPeca, valorUnitario FROM Pecas ORDER BY codigoDaPeca");
+        return selecionar("SELECT " + COLUNAS + " FROM Pecas "
+                         + "ORDER BY codigoDaPeca");
     }
     
     private List<Pecas> selecionar(String sql, Object... params) throws Exception {

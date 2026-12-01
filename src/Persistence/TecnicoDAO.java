@@ -11,9 +11,15 @@ import Model.Tecnico;
 
 public class TecnicoDAO implements ITecnicoCRUD {
     
+    private static final String COLUNAS = "codigoDoTecnico, nomeCompleto, cargo";
+    
     @Override
     public void incluir(Tecnico objTecnico) throws Exception {
-        String sql = "INSERT INTO Tecnico (nomeCompleto, cargo) VALUES (?, ?) RETURNING codigoDoTecnico";
+        String sql = "INSERT INTO Tecnico("
+                   + "nomeCompleto, "
+                   + "cargo) "
+                   + "VALUES (?, ?) "
+                   + "RETURNING codigoDoTecnico";
         
         try (Connection conexao = ConexaoBD.getConexao();
              PreparedStatement ps = conexao.prepareStatement(sql)) {
@@ -33,7 +39,9 @@ public class TecnicoDAO implements ITecnicoCRUD {
     
     @Override
     public void alterar(Tecnico objTecnico) throws Exception {
-            String slq = "UPDATE Tecnico SET nomeCompleto = ?, cargo = ? WHERE codigoDoTecnico = ?";
+            String slq = "UPDATE Tecnico "
+                       + "SET nomeCompleto = ?, cargo = ? "
+                       + "WHERE codigoDoTecnico = ?";
             
             try (Connection conexao = ConexaoBD.getConexao();
                  PreparedStatement ps = conexao.prepareStatement(slq)) {
@@ -52,7 +60,8 @@ public class TecnicoDAO implements ITecnicoCRUD {
     
     @Override
     public Tecnico consultar(int codigo) throws Exception {
-        List<Tecnico> achados = selecionar("SELECT codigoDoTecnico, nomeCompleto, cargo FROM Tecnico WHERE codigoDoTecnico = ?", codigo);
+        List<Tecnico> achados = selecionar("SELECT " + COLUNAS + " FROM Tecnico "
+                                          + "WHERE codigoDoTecnico = ?", codigo);
         
         if (achados.isEmpty()) {
             throw new Exception("Técnico não existe no banco.");
@@ -63,13 +72,15 @@ public class TecnicoDAO implements ITecnicoCRUD {
     
     @Override
     public List<Tecnico> buscar(String nome) throws Exception {
-        return selecionar("SELECT codigoDoTecnico, nomeCompleto, cargo FROM Tecnico WHERE "
-                        + "WHERE nomeCompleto ILIKE ? ORDER BY nomeCompleto", "%" + nome.trim() + "%");
+        return selecionar("SELECT " + COLUNAS + " FROM Tecnico "
+                         + "WHERE nomeCompleto ILIKE ? "
+                         + "ORDER BY nomeCompleto", "%" + nome.trim() + "%");
     }
     
     @Override
     public List<Tecnico> listagemDeTecnicos() throws Exception {
-        return selecionar("SELECT codigoDoTecnico, nomeCompleto, cargo FROM Tecnico ORDER BY nomeCompleto");
+        return selecionar("SELECT " + COLUNAS + " FROM Tecnico "
+                         + "ORDER BY nomeCompleto");
     }
     
     private List<Tecnico> selecionar(String sql, Object... params) throws Exception {

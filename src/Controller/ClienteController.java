@@ -58,7 +58,7 @@ public class ClienteController {
     public List<Cliente> buscar(String termo) throws Exception {
         Validador.obrigatorio(termo, "Digite um nome, CPF, CNPJ ou telefone para buscar.");
         
-        return crud.buscar(termo);
+        return crud.buscar(termo.trim(), Validador.somenteLetrasEDigitos(termo), Validador.somenteDigitos(termo));
     }
     
     public List<Cliente> listar() throws Exception {

@@ -77,7 +77,7 @@ public class OrdemServicoController {
             }
         }
 
-        ServicoOS item = new ServicoOS(os, servico, tecnico);
+        ServicoOS item = new ServicoOS(servico, tecnico, servico.getValorServico());
 
         crud.incluirServico(os.getNumeroOS(), item);
 
@@ -109,17 +109,25 @@ public class OrdemServicoController {
         }
 
         if (quantidade <= 0) {
-            quantidade *= -1;
+            throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
         }
 
         for (PecaOS pecas : os.getPecas()) {
-            pecas.setQuantidade(pecas.getQuantidade() + quantidade);
-
-            crud.alterarQuantidadePeca(os.getNumeroOS(), pecas);
-
-            atualizarTotal(os);
-            return;
+            if (pecas.getPeca().getCodigoDaPeca() == peca.getCodigoDaPeca()) {
+                pecas.setQuantidade(pecas.getQuantidade() + quantidade);
+                
+                crud.alterarQuantidadePeca(os.getNumeroOS(), pecas);
+                
+                atualizarTotal(os);
+                return;
+            }
         }
+        
+        PecaOS novo = new PecaOS(peca, quantidade, peca.getValorUnitario());
+        
+        crud.incluirPeca(os.getNumeroOS(), novo);
+        os.getPecas().add(novo);
+        atualizarTotal(os);
     }
 
     public void removerPeca(OrdemServico os, PecaOS peca) throws Exception {

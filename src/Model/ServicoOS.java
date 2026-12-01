@@ -1,21 +1,21 @@
 package Model;
 
 public class ServicoOS {
-    private OrdemServico numeroOS;
     private Servicos servico;
     private Tecnico tecnico;
+    private double valorServico;
 
-    public ServicoOS(OrdemServico numeroOS, Servicos servico, Tecnico tecnico) {
-        this.numeroOS = numeroOS;
+    public ServicoOS(Servicos servico, Tecnico tecnico, double valorServico) {
         this.servico = servico;
         this.tecnico = tecnico;
+        this.valorServico = valorServico;
     }
     
-    public OrdemServico getNumeroOS() { return numeroOS; }
     public Servicos getServico() { return servico; }
     public Tecnico getTecnico() { return tecnico; }
+    public double getValorServico() { return valorServico; }
     
-    public void setNumeroOS(OrdemServico numeroOS) { this.numeroOS = numeroOS; }
     public void setServico(Servicos servico) { this.servico = servico; }
     public void setTecnico(Tecnico tecnico) { this.tecnico = tecnico; }
+    public void setServico(double valorServico) { this.valorServico = valorServico; }
 }

@@ -83,7 +83,7 @@ public class OrdemServico {
         double total = 0;
         
         for(ServicoOS servico : servicos) {
-            total += servico.getServico().getValorServico();
+            total += servico.getValorServico();
         }
         
         return total;

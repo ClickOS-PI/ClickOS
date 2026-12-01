@@ -16,8 +16,13 @@ public class EquipamentoDAO implements IEquipamentoCRUD {
 
     @Override
     public void incluir(Equipamento objEquipamento) throws Exception {
-        String sql = "INSERT INTO equipamento (tipo, marca, modelo, numeroDeSerie) "
-                + "VALUES (?, ?, ?, ?) RETURNING codigoDoEquipamento";
+        String sql = "INSERT INTO Equipamento("
+                + "tipo, "
+                + "marca, "
+                + "modelo, "
+                + "numeroDeSerie) "
+                + "VALUES (?, ?, ?, ?) "
+                + "RETURNING codigoDoEquipamento";
 
         try (Connection conexao = ConexaoBD.getConexao(); PreparedStatement ps = conexao.prepareStatement(sql)) {
 
@@ -38,7 +43,8 @@ public class EquipamentoDAO implements IEquipamentoCRUD {
     
     @Override
     public void alterar(Equipamento objEquipamento) throws Exception {
-        String sql = "UPDATE equipamento SET tipo = ?, marca = ?, modelo = ?, numeroDeSerie = ? "
+        String sql = "UPDATE Equipamento "
+                   + "SET tipo = ?, marca = ?, modelo = ?, numeroDeSerie = ? "
                    + "WHERE codigoDoEquipamento = ?";
         
         try (Connection conexao = ConexaoBD.getConexao();
