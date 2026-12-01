@@ -32,17 +32,6 @@ public class PecasDAO implements IPecasCRUD {
     }
     
     @Override
-    public Pecas consultar(int codigo) throws Exception {
-        List<Pecas> achadas = selecionar("SELECT codigoDaPeca, nomeDaPeca, descricaoDaPeca, valorUnitario FROM Pecas WHERE codigoDaPeca = ?", codigo);
-        
-        if (achadas.isEmpty()) {
-            throw new Exception("Peça não existe no banco.");
-        }
-        
-        return achadas.get(0);
-    }
-    
-    @Override
     public void alterar(Pecas objPeca) throws Exception {
         String sql = "UPDATE Pecas SET nomeDaPeca = ?, descricaoDaPeca = ?, valorUnitario = ? WHERE codigoDaPeca = ?";
         
@@ -60,6 +49,17 @@ public class PecasDAO implements IPecasCRUD {
         } catch (SQLException erro) {
             throw new Exception("Erro ao atualizar a peça " + erro.getMessage());
         }
+    }
+    
+    @Override
+    public Pecas consultar(int codigo) throws Exception {
+        List<Pecas> achadas = selecionar("SELECT codigoDaPeca, nomeDaPeca, descricaoDaPeca, valorUnitario FROM Pecas WHERE codigoDaPeca = ?", codigo);
+        
+        if (achadas.isEmpty()) {
+            throw new Exception("Peça não existe no banco.");
+        }
+        
+        return achadas.get(0);
     }
     
     @Override

@@ -35,28 +35,6 @@ public class EquipamentoDAO implements IEquipamentoCRUD {
             throw new Exception("Erro ao gravar o equipamento: " + erro.getMessage());
         }
     }
-
-    @Override
-    public Equipamento consultar(int codigo) throws Exception {
-        List<Equipamento> achados = selecionar("SELECT " + COLUNAS + " FROM equipamento WHERE codigoDoEquipamento = ?", codigo);
-
-        if (achados.isEmpty()) {
-            throw new Exception("Equipamento não existe no banco");
-        }
-
-        return achados.get(0);
-    }
-
-    @Override
-    public Equipamento consultarPorSerie(String numeroDeSerie) throws Exception {
-        List<Equipamento> achados = selecionar("SELECT " + COLUNAS + " FROM equipamento WHERE numeroDeSerie = ?", numeroDeSerie);
-
-        if (achados.isEmpty()) {
-            throw new Exception("Equipamento não existe no banco");
-        }
-        
-        return achados.get(0);
-    }
     
     @Override
     public void alterar(Equipamento objEquipamento) throws Exception {
@@ -80,6 +58,28 @@ public class EquipamentoDAO implements IEquipamentoCRUD {
         }
     }
 
+    @Override
+    public Equipamento consultar(int codigo) throws Exception {
+        List<Equipamento> achados = selecionar("SELECT " + COLUNAS + " FROM equipamento WHERE codigoDoEquipamento = ?", codigo);
+
+        if (achados.isEmpty()) {
+            throw new Exception("Equipamento não existe no banco");
+        }
+
+        return achados.get(0);
+    }
+
+    @Override
+    public Equipamento consultarPorSerie(String numeroDeSerie) throws Exception {
+        List<Equipamento> achados = selecionar("SELECT " + COLUNAS + " FROM equipamento WHERE numeroDeSerie = ?", numeroDeSerie);
+
+        if (achados.isEmpty()) {
+            throw new Exception("Equipamento não existe no banco");
+        }
+        
+        return achados.get(0);
+    }
+    
     @Override
     public List<Equipamento> listagemDeEquipamentos() throws Exception {
         return selecionar("SELECT " + COLUNAS + " FROM equipamento ORDER BY tipo, marca, modelo");
