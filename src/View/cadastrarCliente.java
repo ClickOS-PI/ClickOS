@@ -96,6 +96,7 @@ public class cadastrarCliente extends javax.swing.JPanel {
         jRadioButton3.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         jRadioButton3.setForeground(new java.awt.Color(66, 72, 79));
         jRadioButton3.setText("Pessoa Física");
+        jRadioButton3.setBorder(null);
         jRadioButton3.setBorderPainted(true);
         jRadioButton3.addActionListener(this::jRadioButton3ActionPerformed);
 
@@ -103,6 +104,7 @@ public class cadastrarCliente extends javax.swing.JPanel {
         jRadioButton4.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         jRadioButton4.setForeground(new java.awt.Color(66, 72, 79));
         jRadioButton4.setText("Pessoa Jurídica");
+        jRadioButton4.setBorder(null);
         jRadioButton4.setBorderPainted(true);
 
         jLabel7.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
@@ -159,11 +161,13 @@ public class cadastrarCliente extends javax.swing.JPanel {
         jButton7.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jButton7.setForeground(new java.awt.Color(66, 72, 79));
         jButton7.setText("Cancelar");
+        jButton7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         btnSalvarCliente.setBackground(new java.awt.Color(5, 28, 73));
         btnSalvarCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         btnSalvarCliente.setForeground(new java.awt.Color(255, 255, 255));
         btnSalvarCliente.setText("Salvar Cliente");
+        btnSalvarCliente.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         btnSalvarCliente.addActionListener(this::btnSalvarClienteActionPerformed);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
