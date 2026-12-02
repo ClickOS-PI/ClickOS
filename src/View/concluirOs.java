@@ -204,12 +204,13 @@ public class concluirOs extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
-        Navegador.voltar();
+        // TODO add your handling code here:
+
+        
     }//GEN-LAST:event_btnVoltarActionPerformed
 
     private void btnVoltar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltar1ActionPerformed
-        // TODO: marcar a OS como Concluída (model/banco)
-        Navegador.irPara(new ordemServico());
+        // TODO add your handling code here:
     }//GEN-LAST:event_btnVoltar1ActionPerformed
 
 
