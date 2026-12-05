@@ -218,7 +218,7 @@ public class OrdemServicoDAO implements IOrdemServicoCRUD {
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
-                    Cliente cliente = clientesPorCodigo.get(rs.getInt("codigoDoCleinte"));
+                    Cliente cliente = clientesPorCodigo.get(rs.getInt("codigoDoCliente"));
                     Equipamento equipamento = equipamentosPorCodigo.get(rs.getInt("codigoDoEquipamento"));
 
                     if (cliente == null || equipamento == null) {
@@ -247,16 +247,16 @@ public class OrdemServicoDAO implements IOrdemServicoCRUD {
 
     private void carregarItens(OrdemServico os) throws Exception {
         String sqlServicos = "SELECT s.codigoDoServico, s.descricaoDoServico, s.valorServico, "
-                + "t.codigoDoTecnico, t.nomeCompleto, t.cargo, x.valorServicoPraticado "
-                + "FROM ServicosOS x "
-                + "JOIN Servicos s ON s.codigoDoServico = x.codigoDoServico "
-                + "JOIN tecnico t ON t.codigoDoTecnico = x.codigoDoTecnico "
-                + "WHERE x.numeroOS = ? "
-                + "ORDER BY s.descricaoDoServico";
-        String sqlPecas = "SELECT p.codigoDaPeca, p.nomeDaPeca, p.descricaoDaPeca, p.valorUnitario, po.quantidade, po.valorUnitarioPraticado"
-                + "FROM PecaOS po JOIN pecas p ON p.codigoDaPeca = po.codigoDaPeca "
-                + "WHERE po.numeroOS = ? "
-                + "ORDER BY p.nomeDaPeca";
+                           + "t.codigoDoTecnico, t.nomeCompleto, t.cargo, x.valorServicoPraticado "
+                           + "FROM ServicoOS x "
+                           + "JOIN Servicos s ON s.codigoDoServico = x.codigoDoServico "
+                           + "JOIN tecnico t ON t.codigoDoTecnico = x.codigoDoTecnico "
+                           + "WHERE x.numeroOS = ? "
+                           + "ORDER BY s.descricaoDoServico";
+        String sqlPecas = "SELECT p.codigoDaPeca, p.nomeDaPeca, p.descricaoDaPeca, p.valorUnitario, po.quantidade, po.valorUnitarioPraticado "
+                        + "FROM PecaOS po JOIN pecas p ON p.codigoDaPeca = po.codigoDaPeca "
+                        + "WHERE po.numeroOS = ? "
+                        + "ORDER BY p.nomeDaPeca";
 
         try (Connection conexao = ConexaoBD.getConexao()) {
             try (PreparedStatement ps = conexao.prepareStatement(sqlServicos)) {
@@ -270,7 +270,7 @@ public class OrdemServicoDAO implements IOrdemServicoCRUD {
                         Tecnico tecnico = new Tecnico(rs.getString("nomeCompleto"), rs.getString("cargo"));
                         tecnico.setCodigoDoTecnico(rs.getInt("codigoDoTecnico"));
 
-                        os.getServicos().add(new ServicoOS(servico, tecnico, rs.getDouble("valorUnitarioPraticado")));
+                        os.getServicos().add(new ServicoOS(servico, tecnico, rs.getDouble("valorServicoPraticado")));
                     }
                 }
             }

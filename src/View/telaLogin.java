@@ -74,7 +74,8 @@ public class telaLogin extends javax.swing.JFrame {
 
         framePrincipal.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         framePrincipal.getContentPane().add(new menuInterativo());
-        framePrincipal.pack();
+        framePrincipal.setMinimumSize(new java.awt.Dimension(1024, 650));
+        framePrincipal.setExtendedState(JFrame.MAXIMIZED_BOTH);
         framePrincipal.setLocationRelativeTo(null);
         framePrincipal.setVisible(true);
 
@@ -181,12 +182,12 @@ public class telaLogin extends javax.swing.JFrame {
             } else {
                 prefs.remove("usuarioSalvo");
             }
-            
+
             if (funcionario.getPrimeiroAcesso()) {
                 JOptionPane.showMessageDialog(this, "Primeiro acesso detectado. Altere sua senha para continuar.");
-                
+
                 boolean alterou = abrirPopupAlterarSenha(funcionario);
-                
+
                 if (alterou) {
                     abrirSistemaPrincipal();
                 }

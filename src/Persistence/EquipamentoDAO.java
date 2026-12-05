@@ -40,22 +40,21 @@ public class EquipamentoDAO implements IEquipamentoCRUD {
             throw new Exception("Erro ao gravar o equipamento: " + erro.getMessage());
         }
     }
-    
+
     @Override
     public void alterar(Equipamento objEquipamento) throws Exception {
         String sql = "UPDATE Equipamento "
-                   + "SET tipo = ?, marca = ?, modelo = ?, numeroDeSerie = ? "
-                   + "WHERE codigoDoEquipamento = ?";
-        
-        try (Connection conexao = ConexaoBD.getConexao();
-             PreparedStatement ps = conexao.prepareStatement(sql)) {
-            
+                + "SET tipo = ?, marca = ?, modelo = ?, numeroDeSerie = ? "
+                + "WHERE codigoDoEquipamento = ?";
+
+        try (Connection conexao = ConexaoBD.getConexao(); PreparedStatement ps = conexao.prepareStatement(sql)) {
+
             ps.setString(1, objEquipamento.getTipo());
             ps.setString(2, objEquipamento.getMarca());
             ps.setString(3, objEquipamento.getModelo());
             serieParaBanco(ps, 4, objEquipamento.getNumeroDeSerie());
             ps.setInt(5, objEquipamento.getCodigoDoEquipamento());
-            
+
             if (ps.executeUpdate() == 0) {
                 throw new Exception("Equipamento não existe no banco");
             }
@@ -80,12 +79,12 @@ public class EquipamentoDAO implements IEquipamentoCRUD {
         List<Equipamento> achados = selecionar("SELECT " + COLUNAS + " FROM equipamento WHERE numeroDeSerie = ?", numeroDeSerie);
 
         if (achados.isEmpty()) {
-            throw new Exception("Equipamento não existe no banco");
+            return null;
         }
-        
+
         return achados.get(0);
     }
-    
+
     @Override
     public List<Equipamento> listagemDeEquipamentos() throws Exception {
         return selecionar("SELECT " + COLUNAS + " FROM equipamento ORDER BY tipo, marca, modelo");
@@ -109,17 +108,23 @@ public class EquipamentoDAO implements IEquipamentoCRUD {
             }
 
             try (ResultSet rs = ps.executeQuery()) {
-                String serie = rs.getString("numeroDeSerie");
+                while (rs.next()) {
+                    String serie = rs.getString("numeroDeSerie");
 
-                if (serie == null) {
-                    serie = "";
+                    if (serie == null) {
+                        serie = "";
+                    }
+
+                    Equipamento equipamento = new Equipamento(
+                            rs.getString("tipo"),
+                            rs.getString("marca"),
+                            rs.getString("modelo"),
+                            serie
+                    );
+                    equipamento.setCodigoDoEquipamento(rs.getInt("codigoDoEquipamento"));
+
+                    lista.add(equipamento);
                 }
-
-                Equipamento equipamento = new Equipamento(rs.getString("tipo"), rs.getString("marca"),
-                        rs.getString("modelo"), serie);
-                equipamento.setCodigoDoEquipamento(rs.getInt("codigoDoEquipamento"));
-
-                lista.add(equipamento);
             }
         } catch (SQLException erro) {
             throw new Exception("Erro ao consultar equipamentos: " + erro.getMessage());

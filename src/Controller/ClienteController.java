@@ -34,13 +34,13 @@ public class ClienteController {
     public void alterar(Cliente cliente, String nome, String nomeSocial, String documento,
             String ddd, String numero) throws Exception {
         boolean pessoaFisica = cliente instanceof PessoaFisica;
-        String documentoTemp = validar(pessoaFisica, 0, nome, documento, ddd, numero);
+        String documentoTemp = validar(pessoaFisica, cliente.getCodigoDoCliente(), nome, documento, ddd, numero);
         
         if (pessoaFisica) {
             PessoaFisica pf = (PessoaFisica) cliente;
             
             pf.setNomeCompleto(nome.trim());
-            pf.setNomeCompleto(Validador.opcional(nomeSocial));
+            pf.setNomeSocial(Validador.opcional(nomeSocial));
             pf.setCPF(documentoTemp);
         } else {
             PessoaJuridica pj = (PessoaJuridica) cliente;
@@ -137,7 +137,7 @@ public class ClienteController {
             char digitoCalculado;
 
             if (resultado == 10 || resultado == 11) {
-                digitoCalculado = 0;
+                digitoCalculado = '0';
             } else {
                 digitoCalculado = (char) (resultado + '0');
             }
@@ -183,7 +183,7 @@ public class ClienteController {
             char digitoCalculado;
             
             if (resultado == 10 || resultado == 11) {
-                digitoCalculado = 0;
+                digitoCalculado = '0';
             } else {
                 digitoCalculado = (char) (resultado + 48);
             }
