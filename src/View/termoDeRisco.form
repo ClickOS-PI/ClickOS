@@ -77,7 +77,7 @@
                       <Component id="jPanel8" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="107" max="-2" attributes="0"/>
                       <Component id="jPanel3" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace pref="458" max="32767" attributes="0"/>
+                      <EmptySpace pref="459" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -101,23 +101,23 @@
               <Layout>
                 <DimensionLayout dim="0">
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Group type="102" attributes="0">
-                          <EmptySpace min="-2" pref="209" max="-2" attributes="0"/>
-                          <Component id="jLabel1" min="-2" pref="507" max="-2" attributes="0"/>
-                          <EmptySpace max="32767" attributes="0"/>
-                      </Group>
                       <Group type="102" alignment="1" attributes="0">
-                          <EmptySpace pref="138" max="32767" attributes="0"/>
+                          <EmptySpace max="32767" attributes="0"/>
+                          <Component id="btnVoltar" min="-2" pref="136" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="46" max="-2" attributes="0"/>
+                      </Group>
+                      <Group type="102" attributes="0">
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Group type="102" alignment="1" attributes="0">
-                                  <Component id="jScrollPane1" min="-2" pref="649" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="138" max="-2" attributes="0"/>
+                              <Group type="102" attributes="0">
+                                  <EmptySpace min="-2" pref="209" max="-2" attributes="0"/>
+                                  <Component id="jLabel1" min="-2" pref="507" max="-2" attributes="0"/>
                               </Group>
-                              <Group type="102" alignment="1" attributes="0">
-                                  <Component id="btnVoltar" min="-2" pref="136" max="-2" attributes="0"/>
-                                  <EmptySpace min="-2" pref="46" max="-2" attributes="0"/>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <EmptySpace min="-2" pref="108" max="-2" attributes="0"/>
+                                  <Component id="jScrollPane1" min="-2" pref="709" max="-2" attributes="0"/>
                               </Group>
                           </Group>
+                          <EmptySpace pref="108" max="32767" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -126,9 +126,9 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="46" max="-2" attributes="0"/>
                           <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="51" max="-2" attributes="0"/>
-                          <Component id="jScrollPane1" min="-2" pref="356" max="-2" attributes="0"/>
-                          <EmptySpace pref="157" max="32767" attributes="0"/>
+                          <EmptySpace min="-2" pref="50" max="-2" attributes="0"/>
+                          <Component id="jScrollPane1" min="-2" pref="472" max="-2" attributes="0"/>
+                          <EmptySpace pref="41" max="32767" attributes="0"/>
                           <Component id="btnVoltar" min="-2" pref="47" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="69" max="-2" attributes="0"/>
                       </Group>
@@ -185,7 +185,7 @@
                           <Color blue="4f" green="48" red="42" type="rgb"/>
                         </Property>
                         <Property name="rows" type="int" value="5"/>
-                        <Property name="text" type="java.lang.String" value="Texto ilustrativo. O cliente declara que tomou ci&#xea;ncia das avarias e dos&#xa;itens recebidos registrados nesta ordem e dos riscos de manipula&#xe7;&#xe3;o&#xa;informados pelo t&#xe9;cnico.&#xa;A equipe deve inserir o texto acordado com a assist&#xea;ncia antes da valida&#xe7;&#xe3;o do&#xa;sistema."/>
+                        <Property name="text" type="java.lang.String" value="Condi&#xe7;&#xf5;es de entrada e avarias pr&#xe9;-existentes: O cliente declara que conferiu e&#xa;concorda com o registro das condi&#xe7;&#xf5;es f&#xed;sicas e avarias pr&#xe9;-existentes &#xa;descritas nesta Ordem de Servi&#xe7;o, reconhecendo que a assist&#xea;ncia t&#xe9;cnica n&#xe3;o&#xa;se responsabiliza por danos f&#xed;sicos, desgastes ou defeitos anteriores &#xe0; entrega&#xa;do equipamento.&#xa;&#xa;Itens e acess&#xf3;rios recebidos: A assist&#xea;ncia t&#xe9;cnica responsabiliza-se &#xa;exclusivamente pelo aparelho e pelos acess&#xf3;rios expressamente listados na &#xa;se&#xe7;&#xe3;o Itens recebidos desta Ordem de Servi&#xe7;o (como carregadores, cabos, &#xa;adaptadores ou pe&#xe7;as avulsas). Itens n&#xe3;o registrados no ato da entrada n&#xe3;o &#xa;poder&#xe3;o ser reclamados posteriormente.&#xa;&#xa;Riscos inerentes &#xe0; manipula&#xe7;&#xe3;o t&#xe9;cnica: O cliente est&#xe1; ciente de que &#xa;procedimentos de diagn&#xf3;stico, abertura, limpeza, substitui&#xe7;&#xe3;o de &#xa;componentes ou reparo em equipamentos com defeito pr&#xe9;vio, sinais de queda,&#xa;aquecimento ou oxida&#xe7;&#xe3;o envolvem riscos t&#xe9;cnicos inerentes, podendo &#xa;agravar falhas ocultas j&#xe1; existentes ou ocasionar a paralisa&#xe7;&#xe3;o definitiva do &#xa;aparelho, sem que isso caracterize falha na presta&#xe7;&#xe3;o do servi&#xe7;o.&#xa;&#xa;Backup e integridade de dados: A assist&#xea;ncia t&#xe9;cnica n&#xe3;o se responsabiliza &#xa;pela perda total ou parcial de arquivos, fotos, sistemas, licen&#xe7;as ou quaisquer &#xa;dados armazenados no equipamento durante o diagn&#xf3;stico ou reparo. &#xa;Recomenda-se que o cliente realize c&#xf3;pia de seguran&#xe7;a (backup) antes da &#xa;entrega do aparelho.&#xa;&#xa;Or&#xe7;amento e conclus&#xe3;o: Os valores apresentados na abertura ou durante o &#xa;atendimento t&#xea;m car&#xe1;ter estimado e informativo, podendo ser ajustados &#xa;mediante comunica&#xe7;&#xe3;o pr&#xe9;via caso sejam identificados novos defeitos durante&#xa;a an&#xe1;lise t&#xe9;cnica.&#xa;&#xa;Ao confirmar o aceite no atendimento, o cliente declara ter lido, compreendido&#xa;e concordado integralmente com as condi&#xe7;&#xf5;es acima."/>
                       </Properties>
                     </Component>
                   </SubComponents>
