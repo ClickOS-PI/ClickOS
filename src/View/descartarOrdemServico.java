@@ -27,7 +27,7 @@ public class descartarOrdemServico extends javax.swing.JPanel {
         setLayout(new BorderLayout());
         add(jPanel8, BorderLayout.NORTH);
         add(jPanel3, BorderLayout.CENTER);
-        setPreferredSize(new Dimension(560, 270));
+        setPreferredSize(new Dimension(820, 480));
     }
 
     private void fecharPopup() {

@@ -14,8 +14,10 @@ import Persistence.ServicosDAO;
 import Persistence.TecnicoDAO;
 import java.awt.Container;
 import java.text.NumberFormat;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -33,12 +35,16 @@ public class servicoRealizado extends javax.swing.JPanel {
     private final ServicosController servicosController = new ServicosController(new ServicosDAO());
     private final TecnicoController tecnicoController = new TecnicoController(new TecnicoDAO());
 
+    private List<Servicos> listaServicos = new ArrayList<>();
+    private List<Tecnico> listaTecnicos = new ArrayList<>();
+
     public servicoRealizado() {
         initComponents();
         buttonGroup1.clearSelection();
         txtResultadoAdicao.setEditable(false);
 
         btnVoltarOrdem.addActionListener(evt -> voltarParaOS());
+        carregarCombos();
     }
 
     public servicoRealizado(OrdemServico os) {
@@ -50,6 +56,7 @@ public class servicoRealizado extends javax.swing.JPanel {
 
         btnVoltarOrdem.addActionListener(evt -> voltarParaOS());
         atualizarTela();
+        carregarCombos();
     }
 
     private void atualizarTela() {
@@ -104,6 +111,38 @@ public class servicoRealizado extends javax.swing.JPanel {
         boolean editavel = !osAtual.isConcluida();
         btnAdicionarOS.setEnabled(editavel);
         btnRemoverItemSelecionado.setEnabled(editavel);
+    }
+
+    private void carregarCombos() {
+        try {
+            listaServicos = servicosController.listar();
+
+            DefaultComboBoxModel<String> modelServicos = new DefaultComboBoxModel<>();
+            modelServicos.addElement("Selecione um serviço...");
+
+            for (Servicos servico : listaServicos) {
+                modelServicos.addElement(servico.getDescricaoDoServico());
+            }
+
+            cmbSelecioneUmServico.setModel(modelServicos);
+        } catch (Exception erro) {
+            JOptionPane.showMessageDialog(this, "Erro ao carregar serviços: " + erro.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+        }
+
+        try {
+            listaTecnicos = tecnicoController.listar();
+
+            DefaultComboBoxModel<String> modelTecnicos = new DefaultComboBoxModel<>();
+            modelTecnicos.addElement("Selecione um técnico...");
+
+            for (Tecnico tecnico : listaTecnicos) {
+                modelTecnicos.addElement(tecnico.getNomeCompleto());
+            }
+
+            cmbSelecioneUmTecnico.setModel(modelTecnicos);
+        } catch (Exception erro) {
+            JOptionPane.showMessageDialog(this, "Erro ao carregar técnicos: " + erro.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void voltarParaOS() {
@@ -162,11 +201,11 @@ public class servicoRealizado extends javax.swing.JPanel {
         btnServicos = new javax.swing.JButton();
         btnPecas = new javax.swing.JButton();
         btnAdicionarOS = new javax.swing.JButton();
-        txtQualServicoFoiRealizado = new javax.swing.JTextField();
         lblQuemRealizouEsteServico = new javax.swing.JLabel();
-        txtQuemRealizouEsteServico = new javax.swing.JTextField();
         txtResultadoAdicao = new javax.swing.JTextField();
         btnVoltarOrdem = new javax.swing.JButton();
+        cmbSelecioneUmServico = new javax.swing.JComboBox<>();
+        cmbSelecioneUmTecnico = new javax.swing.JComboBox<>();
         jPanel8 = new javax.swing.JPanel();
         lblOrdensDeServico_OS = new javax.swing.JLabel();
         lblNumeroOS = new javax.swing.JLabel();
@@ -226,22 +265,19 @@ public class servicoRealizado extends javax.swing.JPanel {
         btnAdicionarOS.setText("Adicionar à OS");
         btnAdicionarOS.addActionListener(this::btnAdicionarOSActionPerformed);
 
-        txtQualServicoFoiRealizado.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtQualServicoFoiRealizado.setForeground(new java.awt.Color(5, 28, 73));
-
         lblQuemRealizouEsteServico.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         lblQuemRealizouEsteServico.setForeground(new java.awt.Color(66, 72, 79));
         lblQuemRealizouEsteServico.setText("Quem realizou este serviço?");
 
-        txtQuemRealizouEsteServico.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtQuemRealizouEsteServico.setForeground(new java.awt.Color(5, 28, 73));
-
         txtResultadoAdicao.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtResultadoAdicao.setText("Ex: Serviços R$ 90,00 + Peças R$ 150,00 Total estimado R$ 240,00");
 
         btnVoltarOrdem.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnVoltarOrdem.setForeground(new java.awt.Color(66, 72, 79));
         btnVoltarOrdem.setText("Voltar à ordem");
+
+        cmbSelecioneUmServico.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione um serviço" }));
+
+        cmbSelecioneUmTecnico.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione um técnico" }));
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -257,22 +293,25 @@ public class servicoRealizado extends javax.swing.JPanel {
                     .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1152, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
-                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(txtQualServicoFoiRealizado, javax.swing.GroupLayout.PREFERRED_SIZE, 680, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(lblQualServicoFoiRealizado))
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                 .addGroup(jPanel3Layout.createSequentialGroup()
-                                    .addComponent(txtQuemRealizouEsteServico, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblQualServicoFoiRealizado)
+                                    .addGap(490, 490, 490))
+                                .addGroup(jPanel3Layout.createSequentialGroup()
+                                    .addComponent(cmbSelecioneUmServico, javax.swing.GroupLayout.PREFERRED_SIZE, 680, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)))
+                            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addComponent(lblQuemRealizouEsteServico)
+                                .addGroup(jPanel3Layout.createSequentialGroup()
+                                    .addComponent(cmbSelecioneUmTecnico, javax.swing.GroupLayout.PREFERRED_SIZE, 315, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGap(28, 28, 28)
-                                    .addComponent(btnAdicionarOS))
-                                .addComponent(lblQuemRealizouEsteServico))))
+                                    .addComponent(btnAdicionarOS)))))
                     .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                         .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
                             .addComponent(btnRemoverItemSelecionado)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(btnVoltarOrdem))
-                        .addComponent(txtResultadoAdicao, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 1152, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(txtResultadoAdicao, javax.swing.GroupLayout.PREFERRED_SIZE, 1152, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addGap(0, 72, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -286,18 +325,19 @@ public class servicoRealizado extends javax.swing.JPanel {
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblQualServicoFoiRealizado)
                     .addComponent(lblQuemRealizouEsteServico))
-                .addGap(18, 18, 18)
+                .addGap(20, 20, 20)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(btnAdicionarOS, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 2, Short.MAX_VALUE))
-                    .addComponent(txtQualServicoFoiRealizado, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(txtQuemRealizouEsteServico, javax.swing.GroupLayout.Alignment.TRAILING))
+                        .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnAdicionarOS, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(cmbSelecioneUmTecnico, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(cmbSelecioneUmServico, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 44, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(76, 76, 76)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 274, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20)
                 .addComponent(txtResultadoAdicao, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(112, 112, 112)
+                .addGap(20, 20, 20)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRemoverItemSelecionado, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnVoltarOrdem, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -370,7 +410,7 @@ public class servicoRealizado extends javax.swing.JPanel {
                     .addComponent(lblNumeroOS2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(40, 40, 40)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(466, Short.MAX_VALUE))
+                .addContainerGap(453, Short.MAX_VALUE))
         );
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1370, 1370));
@@ -393,31 +433,22 @@ public class servicoRealizado extends javax.swing.JPanel {
             return;
         }
 
-        String textoServico = txtQualServicoFoiRealizado.getText().trim();
-        String textoTecnico = txtQuemRealizouEsteServico.getText().trim();
+        int idxServico = cmbSelecioneUmTecnico.getSelectedIndex();
+        int idxTecnico = cmbSelecioneUmTecnico.getSelectedIndex();
 
-        if (textoServico.isEmpty() || textoTecnico.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Informe o serviço realizado e o técnico responsável.", "Campos obrigatórios", JOptionPane.WARNING_MESSAGE);
+        if (idxServico <= 0 || idxTecnico <= 0) {
+            JOptionPane.showMessageDialog(this, "Selecione o serviço realizado e o técnico responsável.", "Campos obrigatórios", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         try {
-            List<Servicos> servicosEncontrados = servicosController.buscar(textoServico);
-            if (servicosEncontrados.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Serviço não encontrado no catálogo: " + textoServico, "Aviso", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
+            Servicos servicoSelecionado = listaServicos.get(idxServico - 1);
+            Tecnico tecnicoSelecionado = listaTecnicos.get(idxTecnico - 1);
 
-            List<Tecnico> tecnicosEncontrados = tecnicoController.buscar(textoTecnico);
-            if (tecnicosEncontrados.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Técnico não encontrado no cadastro: " + textoTecnico, "Aviso", JOptionPane.WARNING_MESSAGE);
-                return;
-            }
+            osController.adicionarServico(osAtual, servicoSelecionado, tecnicoSelecionado);
+            cmbSelecioneUmServico.setSelectedIndex(0);
+            cmbSelecioneUmServico.setSelectedIndex(0);
 
-            osController.adicionarServico(osAtual, servicosEncontrados.get(0), tecnicosEncontrados.get(0));
-            txtQualServicoFoiRealizado.setText("");
-            txtQuemRealizouEsteServico.setText("");
-            
             atualizarTela();
         } catch (Exception erro) {
             JOptionPane.showMessageDialog(this, erro.getMessage(), "Erro ao adicionar serviço", JOptionPane.ERROR_MESSAGE);
@@ -441,6 +472,8 @@ public class servicoRealizado extends javax.swing.JPanel {
     private javax.swing.JButton btnServicos;
     private javax.swing.JButton btnVoltarOrdem;
     private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JComboBox<String> cmbSelecioneUmServico;
+    private javax.swing.JComboBox<String> cmbSelecioneUmTecnico;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -452,8 +485,6 @@ public class servicoRealizado extends javax.swing.JPanel {
     private javax.swing.JLabel lblQualServicoFoiRealizado;
     private javax.swing.JLabel lblQuemRealizouEsteServico;
     private javax.swing.JTable tblServicoAdicionado;
-    private javax.swing.JTextField txtQualServicoFoiRealizado;
-    private javax.swing.JTextField txtQuemRealizouEsteServico;
     private javax.swing.JTextField txtResultadoAdicao;
     // End of variables declaration//GEN-END:variables
 }

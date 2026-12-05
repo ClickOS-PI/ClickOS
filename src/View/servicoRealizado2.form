@@ -89,7 +89,7 @@
                       </Group>
                       <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
                       <Component id="jPanel3" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace pref="471" max="32767" attributes="0"/>
+                      <EmptySpace pref="490" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -116,7 +116,7 @@
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="72" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
+                              <Component id="txtResultadoAdicao" min="-2" pref="1152" max="-2" attributes="0"/>
                               <Group type="103" alignment="0" groupAlignment="0" attributes="0">
                                   <Component id="jScrollPane1" min="-2" pref="1152" max="-2" attributes="0"/>
                                   <Group type="102" alignment="1" attributes="0">
@@ -142,13 +142,10 @@
                                       </Group>
                                   </Group>
                               </Group>
-                              <Group type="103" alignment="0" groupAlignment="1" max="-2" attributes="0">
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Component id="btnRemoverItemSelecionado" min="-2" max="-2" attributes="0"/>
-                                      <EmptySpace max="32767" attributes="0"/>
-                                      <Component id="btnVoltarOrdem" min="-2" max="-2" attributes="0"/>
-                                  </Group>
-                                  <Component id="txtResultadoAdicao" alignment="0" min="-2" pref="1152" max="-2" attributes="0"/>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Component id="btnRemoverItemSelecionado" min="-2" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="794" max="-2" attributes="0"/>
+                                  <Component id="btnVoltarOrdem" min="-2" max="-2" attributes="0"/>
                               </Group>
                           </Group>
                           <EmptySpace min="0" pref="72" max="32767" attributes="0"/>
@@ -177,18 +174,16 @@
                               </Group>
                               <Component id="cmbPecaDoCatalogo" max="32767" attributes="0"/>
                           </Group>
-                          <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="jScrollPane1" min="-2" pref="116" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="30" max="-2" attributes="0"/>
-                          <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="27" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                          <Component id="jScrollPane1" min="-2" pref="323" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                           <Component id="txtResultadoAdicao" min="-2" pref="42" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="112" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
                               <Component id="btnRemoverItemSelecionado" alignment="3" min="-2" pref="41" max="-2" attributes="0"/>
                               <Component id="btnVoltarOrdem" alignment="3" min="-2" pref="41" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="209" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="124" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
@@ -339,14 +334,6 @@
                     </Property>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JTextField" name="txtResultadoAdicao">
-                  <Properties>
-                    <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Arial" size="14" style="0"/>
-                    </Property>
-                    <Property name="text" type="java.lang.String" value="Ex: Servi&#xe7;os R$ 90,00 + Pe&#xe7;as R$ 150,00 Total estimado R$ 240,00"/>
-                  </Properties>
-                </Component>
                 <Component class="javax.swing.JButton" name="btnVoltarOrdem">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -367,10 +354,8 @@
                       <Color blue="4f" green="48" red="42" type="rgb"/>
                     </Property>
                     <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                      <StringArray count="3">
-                        <StringItem index="0" value="SSD 480 GB"/>
-                        <StringItem index="1" value="TELA"/>
-                        <StringItem index="2" value="CARREGADOR"/>
+                      <StringArray count="1">
+                        <StringItem index="0" value="Selecione uma pe&#xe7;a"/>
                       </StringArray>
                     </Property>
                   </Properties>
@@ -378,15 +363,11 @@
                     <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
                   </AuxValues>
                 </Component>
-                <Component class="javax.swing.JLabel" name="jLabel6">
+                <Component class="javax.swing.JTextField" name="txtResultadoAdicao">
                   <Properties>
                     <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-                      <Font name="Arial" size="12" style="0"/>
+                      <Font name="Arial" size="14" style="0"/>
                     </Property>
-                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                      <Color blue="4f" green="48" red="42" type="rgb"/>
-                    </Property>
-                    <Property name="text" type="java.lang.String" value="Registre os itens entregues pelo cliente na se&#xe7;&#xe3;o Itens recebidos da Nova OS."/>
                   </Properties>
                 </Component>
               </SubComponents>

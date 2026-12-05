@@ -10,23 +10,20 @@ public class menuInterativo extends javax.swing.JPanel {
     private static final Color COR_BOTAO_PADRAO = new Color(38, 62, 98);
     private static final Color COR_BOTAO_ATIVO = new Color(20, 45, 90);
 
-    public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                javax.swing.JFrame frame = new javax.swing.JFrame("Menu Interativo");
-                frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
-                frame.getContentPane().add(new menuInterativo());
-                frame.pack();
-                frame.setLocationRelativeTo(null);
-                frame.setVisible(true);
-            }
-        });
-    }
+    private static final int LARGURA_BASE_TELA = 1361;
+    private static final int ALTURA_BASE_TELA = 1361;
 
     public menuInterativo() {
         initComponents();
 
-        limpoPanel.setLayout(new BorderLayout());
+        limpoPanel.setBackground(new Color(241, 244, 248));
+        limpoPanel.setLayout(null);
+        limpoPanel.addComponentListener(new java.awt.event.ComponentAdapter() {
+            @Override
+            public void componentResized(java.awt.event.ComponentEvent e) {
+                posicionarTelaAtual();
+            }
+        });
 
         btnPainel.addActionListener(evt -> {
             destacarBotao(btnPainel);
@@ -50,22 +47,22 @@ public class menuInterativo extends javax.swing.JPanel {
     }
 
     public void mostrarTela(javax.swing.JPanel tela) {
-        // Envolve a tela em um painel centralizado com o mesmo fundo cinza-claro do sistema
-        javax.swing.JPanel container = new javax.swing.JPanel(new java.awt.GridBagLayout());
-        container.setBackground(new java.awt.Color(241, 244, 248));
-        container.add(tela);
-
-        javax.swing.JScrollPane rolagem = new javax.swing.JScrollPane(container);
-        rolagem.setBorder(null);
-        rolagem.setHorizontalScrollBarPolicy(javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-        rolagem.setVerticalScrollBarPolicy(javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-        rolagem.getVerticalScrollBar().setUnitIncrement(16);
-        rolagem.getHorizontalScrollBar().setUnitIncrement(16);
-
         limpoPanel.removeAll();
-        limpoPanel.add(rolagem, java.awt.BorderLayout.CENTER);
+        limpoPanel.add(tela);
+        posicionarTelaAtual();
         limpoPanel.revalidate();
         limpoPanel.repaint();
+    }
+
+    private void posicionarTelaAtual() {
+        if (limpoPanel.getComponentCount() == 0) {
+            return;
+        }
+        java.awt.Component tela = limpoPanel.getComponent(0);
+        int x = Math.max(0, (limpoPanel.getWidth() - LARGURA_BASE_TELA) / 2);
+        int altura = Math.max(limpoPanel.getHeight(), ALTURA_BASE_TELA);
+        tela.setBounds(x, 0, LARGURA_BASE_TELA, altura);
+        tela.revalidate();
     }
 
     public void trocarTela(JPanel tela) {

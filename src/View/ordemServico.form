@@ -180,9 +180,9 @@
                               </Group>
                               <Component id="txtNomeCelularPesquisa" min="-2" pref="37" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="-2" pref="64" max="-2" attributes="0"/>
-                          <Component id="jScrollPane1" min="-2" pref="220" max="-2" attributes="0"/>
-                          <EmptySpace min="-2" pref="92" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
+                          <Component id="jScrollPane1" min="-2" pref="330" max="-2" attributes="0"/>
+                          <EmptySpace min="-2" pref="20" max="-2" attributes="0"/>
                           <Component id="bntAbrirOSSelecionada" min="-2" pref="38" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="251" max="-2" attributes="0"/>
                       </Group>

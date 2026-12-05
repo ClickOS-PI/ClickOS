@@ -25,7 +25,8 @@ public class termoDeRisco extends javax.swing.JPanel {
         setLayout(new BorderLayout());
         add(jPanel8, BorderLayout.NORTH);
         add(jPanel3, BorderLayout.CENTER);
-        setPreferredSize(new Dimension(760, 340));
+        jTextArea1.setCaretPosition(0);
+        setPreferredSize(new Dimension(940, 760));
     }
 
     @SuppressWarnings("unchecked")

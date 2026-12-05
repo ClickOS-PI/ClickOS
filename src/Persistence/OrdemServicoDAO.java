@@ -76,15 +76,15 @@ public class OrdemServicoDAO implements IOrdemServicoCRUD {
 
     @Override
     public void alterarRelato(OrdemServico objOS) throws Exception {
-        executar("UPDATE OrdemServico"
+        executar("UPDATE OrdemServico "
                 + "SET descricaoDoProblema = ? "
                 + "WHERE numeroOS = ?", objOS.getDescricaoDoProblema(), objOS.getNumeroOS());
     }
 
     @Override
     public void alterarStatus(OrdemServico objOS) throws Exception {
-        String sql = "UPDATE OrdemServico"
-                + "SET status = ?, dataConclusao = ? "
+        String sql = "UPDATE OrdemServico "
+                + "SET status = ?, dataDeConclusao = ? "
                 + "WHERE numeroOS = ?";
 
         try (Connection conexao = ConexaoBD.getConexao(); PreparedStatement ps = conexao.prepareStatement(sql)) {
@@ -128,7 +128,7 @@ public class OrdemServicoDAO implements IOrdemServicoCRUD {
 
     @Override
     public void incluirPeca(int numeroOS, PecaOS peca) throws Exception {
-        executar("INSERT INTO PecaOS("
+        executar("INSERT INTO PecasOS("
                 + "numeroOS, "
                 + "codigoDaPeca, "
                 + "quantidade, "
@@ -139,14 +139,14 @@ public class OrdemServicoDAO implements IOrdemServicoCRUD {
 
     @Override
     public void excluirPeca(int numeroOS, PecaOS peca) throws Exception {
-        executar("DELETE FROM PecaOS "
+        executar("DELETE FROM PecasOS "
                 + "WHERE numeroOS = ? AND codigoDaPeca = ?",
                 numeroOS, peca.getPeca().getCodigoDaPeca());
     }
 
     @Override
     public void alterarQuantidadePeca(int numeroOS, PecaOS peca) throws Exception {
-        executar("UPDATE PecaOS"
+        executar("UPDATE PecasOS "
                 + "SET quantidade = ? "
                 + "WHERE numeroOS = ? AND codigoDaPeca = ?",
                 peca.getQuantidade(), numeroOS, peca.getPeca().getCodigoDaPeca());
@@ -254,7 +254,7 @@ public class OrdemServicoDAO implements IOrdemServicoCRUD {
                            + "WHERE x.numeroOS = ? "
                            + "ORDER BY s.descricaoDoServico";
         String sqlPecas = "SELECT p.codigoDaPeca, p.nomeDaPeca, p.descricaoDaPeca, p.valorUnitario, po.quantidade, po.valorUnitarioPraticado "
-                        + "FROM PecaOS po JOIN pecas p ON p.codigoDaPeca = po.codigoDaPeca "
+                        + "FROM PecasOS po JOIN pecas p ON p.codigoDaPeca = po.codigoDaPeca "
                         + "WHERE po.numeroOS = ? "
                         + "ORDER BY p.nomeDaPeca";
 
@@ -274,15 +274,15 @@ public class OrdemServicoDAO implements IOrdemServicoCRUD {
                     }
                 }
             }
-            
+
             try (PreparedStatement ps = conexao.prepareStatement(sqlPecas)) {
                 ps.setInt(1, os.getNumeroOS());
-                
+
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
                         Pecas peca = new Pecas(rs.getString("NomeDaPeca"), rs.getString("descricaoDaPeca"), rs.getDouble("valorUnitario"));
                         peca.setCodigoDaPeca(rs.getInt("codigoDaPeca"));
-                        
+
                         os.getPecas().add(new PecaOS(peca, rs.getInt("quantidade"), rs.getDouble("valorUnitarioPraticado")));
                     }
                 }

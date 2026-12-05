@@ -155,10 +155,9 @@ public class servicoRealizado2 extends javax.swing.JPanel {
         btnAdicionarOS = new javax.swing.JButton();
         lblQuantidade = new javax.swing.JLabel();
         txtQuantidade = new javax.swing.JTextField();
-        txtResultadoAdicao = new javax.swing.JTextField();
         btnVoltarOrdem = new javax.swing.JButton();
         cmbPecaDoCatalogo = new javax.swing.JComboBox<>();
-        jLabel6 = new javax.swing.JLabel();
+        txtResultadoAdicao = new javax.swing.JTextField();
         jPanel8 = new javax.swing.JPanel();
         lblOrdensDeServico_OS = new javax.swing.JLabel();
         lblNumeroOS = new javax.swing.JLabel();
@@ -225,20 +224,15 @@ public class servicoRealizado2 extends javax.swing.JPanel {
         txtQuantidade.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         txtQuantidade.setForeground(new java.awt.Color(5, 28, 73));
 
-        txtResultadoAdicao.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
-        txtResultadoAdicao.setText("Ex: Serviços R$ 90,00 + Peças R$ 150,00 Total estimado R$ 240,00");
-
         btnVoltarOrdem.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         btnVoltarOrdem.setForeground(new java.awt.Color(66, 72, 79));
         btnVoltarOrdem.setText("Voltar à ordem");
 
         cmbPecaDoCatalogo.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
         cmbPecaDoCatalogo.setForeground(new java.awt.Color(66, 72, 79));
-        cmbPecaDoCatalogo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "SSD 480 GB", "TELA", "CARREGADOR" }));
+        cmbPecaDoCatalogo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Selecione uma peça" }));
 
-        jLabel6.setFont(new java.awt.Font("Arial", 0, 12)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(66, 72, 79));
-        jLabel6.setText("Registre os itens entregues pelo cliente na seção Itens recebidos da Nova OS.");
+        txtResultadoAdicao.setFont(new java.awt.Font("Arial", 0, 14)); // NOI18N
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -247,7 +241,7 @@ public class servicoRealizado2 extends javax.swing.JPanel {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addGap(72, 72, 72)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
+                    .addComponent(txtResultadoAdicao, javax.swing.GroupLayout.PREFERRED_SIZE, 1152, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 1152, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
@@ -266,12 +260,10 @@ public class servicoRealizado2 extends javax.swing.JPanel {
                                     .addGap(28, 28, 28)
                                     .addComponent(btnAdicionarOS))
                                 .addComponent(lblQuantidade))))
-                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
-                            .addComponent(btnRemoverItemSelecionado)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnVoltarOrdem))
-                        .addComponent(txtResultadoAdicao, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 1152, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(jPanel3Layout.createSequentialGroup()
+                        .addComponent(btnRemoverItemSelecionado)
+                        .addGap(794, 794, 794)
+                        .addComponent(btnVoltarOrdem)))
                 .addGap(0, 72, Short.MAX_VALUE))
         );
         jPanel3Layout.setVerticalGroup(
@@ -292,17 +284,15 @@ public class servicoRealizado2 extends javax.swing.JPanel {
                         .addComponent(btnAdicionarOS, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(0, 2, Short.MAX_VALUE))
                     .addComponent(cmbPecaDoCatalogo))
-                .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(30, 30, 30)
-                .addComponent(jLabel6)
-                .addGap(27, 27, 27)
+                .addGap(20, 20, 20)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 323, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(20, 20, 20)
                 .addComponent(txtResultadoAdicao, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(112, 112, 112)
+                .addGap(20, 20, 20)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnRemoverItemSelecionado, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnVoltarOrdem, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(209, 209, 209))
+                .addGap(124, 124, 124))
         );
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
@@ -371,7 +361,7 @@ public class servicoRealizado2 extends javax.swing.JPanel {
                     .addComponent(lblNumeroOS2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(40, 40, 40)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(471, Short.MAX_VALUE))
+                .addContainerGap(490, Short.MAX_VALUE))
         );
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1370, 1370));
@@ -430,7 +420,6 @@ public class servicoRealizado2 extends javax.swing.JPanel {
     private javax.swing.JButton btnVoltarOrdem;
     private javax.swing.ButtonGroup buttonGroup1;
     private javax.swing.JComboBox<String> cmbPecaDoCatalogo;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

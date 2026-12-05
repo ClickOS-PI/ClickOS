@@ -30,12 +30,14 @@ public class OrdemServico {
             Equipamento equipamento, String descricaoDoProblema,
             String avariasNaEntrada, String itensRecebidos, LocalDate dataDePrevisao,
             boolean termoDeRiscoAceito) {
+        this.numeroOS = numeroOS;
         this.cliente = cliente;
         this.equipamento = equipamento;
         this.descricaoDoProblema = descricaoDoProblema;
         this.avariasNaEntrada = avariasNaEntrada;
         this.itensRecebidos = itensRecebidos;
         this.dataDePrevisao = dataDePrevisao;
+        this.termoDeRiscoAceito = termoDeRiscoAceito;
         
         this.dataDeAbertura = LocalDate.now();
         this.status = ORCAMENTO;

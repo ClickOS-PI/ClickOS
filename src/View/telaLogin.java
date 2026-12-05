@@ -16,9 +16,6 @@ public class telaLogin extends javax.swing.JFrame {
     private final LoginController loginController = new LoginController();
     private final Preferences prefs = Preferences.userNodeForPackage(telaLogin.class);
 
-    /**
-     * Creates new form NewJFrame
-     */
     public telaLogin() {
         initComponents();
         setLocationRelativeTo(null);
@@ -53,6 +50,16 @@ public class telaLogin extends javax.swing.JFrame {
                 }
             }
         });
+
+        java.awt.Container conteudoOriginal = getContentPane();
+        conteudoOriginal.setPreferredSize(new java.awt.Dimension(1550, 964));
+
+        javax.swing.JPanel fundo = new javax.swing.JPanel(new java.awt.GridBagLayout());
+        fundo.setBackground(new java.awt.Color(241, 244, 248));
+        fundo.add(conteudoOriginal);
+
+        setContentPane(fundo);
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
 
     private boolean abrirPopupAlterarSenha(Funcionario funcionario) {

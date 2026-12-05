@@ -45,7 +45,7 @@ public class OS extends javax.swing.JPanel {
     }
 
     private void configurarBotoes() {
-        btnEditarOS.addActionListener(evt -> navegarPara(new editarOs()));
+        btnEditarOS.addActionListener(evt -> navegarPara(new editarOs(osAtual)));
         btnVoltarParaOrdensDeServico.addActionListener(evt -> navegarPara(new ordemServico()));
         btnMarcarComoConcluida.addActionListener(evt -> concluirOrdemServico());
     }
@@ -539,7 +539,7 @@ public class OS extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSalvarPecasDaOSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarPecasDaOSActionPerformed
-        navegarPara(new servicoRealizado());
+        navegarPara(new servicoRealizado(osAtual));
     }//GEN-LAST:event_btnSalvarPecasDaOSActionPerformed
 
     private void btnGerarPDFdaOSActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGerarPDFdaOSActionPerformed
