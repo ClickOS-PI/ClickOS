@@ -95,7 +95,7 @@ public class ClienteController {
     }
 
     private static void validarTelefone(String ddd, String numero) {
-        String dddTemp = Validador.obrigatorio(numero, "Informe o DDD do telefone.");
+        String dddTemp = Validador.obrigatorio(ddd, "Informe o DDD do telefone.");
         String numeroTemp = Validador.obrigatorio(numero, "Informe o numero do telefone.");
 
         if (dddTemp.length() != 2 || Validador.somenteDigitos(dddTemp).length() != 2) {

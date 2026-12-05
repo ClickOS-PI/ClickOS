@@ -4,10 +4,11 @@ import Model.Funcionario;
 import Persistence.FuncionarioDAO;
 
 public class LoginController {
+    
     private final FuncionarioDAO dao;
 
-    public LoginController(FuncionarioDAO dao) {
-        this.dao = dao;
+    public LoginController() {
+        this.dao = new FuncionarioDAO();
     }
     
     public Funcionario entrar(String login, String senha) throws Exception {
