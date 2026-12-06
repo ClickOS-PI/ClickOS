@@ -184,6 +184,24 @@ public class OrdemServicoController {
         gravarMudanca(os, OrdemServico.CONCLUIDA, os.getTermoDeRiscoAceito(), LocalDate.now());
     }
 
+    public void alterarStatus(OrdemServico os, String novoStatus) throws Exception {
+        if (os == null) {
+            throw new IllegalArgumentException("Nenhuma ordem de serviço selecionada.");
+        }
+        if (novoStatus == null || novoStatus.trim().isEmpty()) {
+            throw new IllegalArgumentException("Selecione um status válido.");
+        }
+
+        LocalDate dataConclusao;
+        if (novoStatus.equals(OrdemServico.CONCLUIDA)) {
+            dataConclusao = LocalDate.now();
+        } else {
+            dataConclusao = null;
+        }
+
+        gravarMudanca(os, novoStatus, os.getTermoDeRiscoAceito(), dataConclusao);
+    }
+
     public void gerarPdfOS(OrdemServico os, String caminhoSaida) throws Exception {
         if (os == null) {
             throw new IllegalArgumentException("Ordem de Serviço inválida.");

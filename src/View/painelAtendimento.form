@@ -110,9 +110,9 @@
                           <Component id="cardOrdensCadastradas1" max="32767" attributes="0"/>
                           <Component id="cardOrdensCadastradas2" max="32767" attributes="0"/>
                       </Group>
-                      <EmptySpace min="-2" pref="87" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="93" max="-2" attributes="0"/>
                       <Component id="jPanel3" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace pref="468" max="32767" attributes="0"/>
+                      <EmptySpace pref="462" max="32767" attributes="0"/>
                   </Group>
               </Group>
             </DimensionLayout>
@@ -255,7 +255,7 @@
                     <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                       <Color blue="4f" green="48" red="42" type="rgb"/>
                     </Property>
-                    <Property name="text" type="java.lang.String" value="Abertas"/>
+                    <Property name="text" type="java.lang.String" value="Finalizadas"/>
                   </Properties>
                 </Component>
               </SubComponents>

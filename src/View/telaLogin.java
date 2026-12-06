@@ -16,9 +16,26 @@ public class telaLogin extends javax.swing.JFrame {
     private final LoginController loginController = new LoginController();
     private final Preferences prefs = Preferences.userNodeForPackage(telaLogin.class);
 
+    private boolean senhaVisivel = false;
+    private char echoPadrao;
+
     public telaLogin() {
         initComponents();
         setLocationRelativeTo(null);
+
+        echoPadrao = txtSenha.getEchoChar();
+
+        btnMostrarSenha.addActionListener(evt -> {
+            if (senhaVisivel) {
+                txtSenha.setEchoChar(echoPadrao);
+                btnMostrarSenha.setText("Mostrar");
+                senhaVisivel = false;
+            } else {
+                txtSenha.setEchoChar((char) 0);
+                btnMostrarSenha.setText("Ocultar");
+                senhaVisivel = true;
+            }
+        });
 
         String usuarioSalvo = prefs.get("usuarioSalvo", "");
 
@@ -29,36 +46,25 @@ public class telaLogin extends javax.swing.JFrame {
 
         lblEsqueciSenha.setCursor(new Cursor(Cursor.HAND_CURSOR));
         lblEsqueciSenha.addMouseListener(new MouseAdapter() {
-
             @Override
             public void mouseClicked(MouseEvent e) {
-                try {
-                    String login = txtUsuario.getText().trim();
-
-                    if (login.isEmpty()) {
-                        login = JOptionPane.showInputDialog(telaLogin.this, "Digite seu usuário:");
-
-                        if (login == null || login.trim().isEmpty()) {
-                            return;
-                        }
-                    }
-                    Funcionario funcionario = loginController.buscarPorLogin(login);
-
-                    abrirPopupAlterarSenha(funcionario);
-                } catch (Exception erro) {
-                    JOptionPane.showMessageDialog(telaLogin.this, erro.getMessage(), "Aviso", JOptionPane.WARNING_MESSAGE);
-                }
+                abrirPopupVerificadorCPF();
             }
         });
 
         java.awt.Container conteudoOriginal = getContentPane();
-        conteudoOriginal.setPreferredSize(new java.awt.Dimension(1550, 964));
+
+        conteudoOriginal.setPreferredSize(
+                new java.awt.Dimension(1550, 964));
 
         javax.swing.JPanel fundo = new javax.swing.JPanel(new java.awt.GridBagLayout());
-        fundo.setBackground(new java.awt.Color(241, 244, 248));
+
+        fundo.setBackground(
+                new java.awt.Color(241, 244, 248));
         fundo.add(conteudoOriginal);
 
         setContentPane(fundo);
+
         setExtendedState(JFrame.MAXIMIZED_BOTH);
     }
 
@@ -74,6 +80,18 @@ public class telaLogin extends javax.swing.JFrame {
         popup.setVisible(true);
 
         return painel.isSenhaAlterada();
+    }
+
+    private void abrirPopupVerificadorCPF() {
+        verificadorCPF painel = new verificadorCPF();
+        JDialog popup = new JDialog(this, "Verificar CPF", true);
+
+        popup.setDefaultCloseOperation(JDialog.DISPOSE_ON_CLOSE);
+        popup.getContentPane().add(painel);
+        popup.pack();
+        popup.setLocationRelativeTo(this);
+        popup.setResizable(false);
+        popup.setVisible(true);
     }
 
     private void abrirSistemaPrincipal() {
@@ -97,7 +115,8 @@ public class telaLogin extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        txtSenha = new javax.swing.JTextField();
+        btnMostrarSenha = new javax.swing.JButton();
+        txtSenha = new javax.swing.JPasswordField();
         jLabel5 = new javax.swing.JLabel();
         txtUsuario = new javax.swing.JTextField();
         chkLembrarMe = new javax.swing.JCheckBox();
@@ -143,6 +162,9 @@ public class telaLogin extends javax.swing.JFrame {
         jLabel4.setForeground(new java.awt.Color(5, 28, 73));
         jLabel4.setText("Senha:");
         getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(890, 400, -1, -1));
+
+        btnMostrarSenha.setText("Mostrar");
+        getContentPane().add(btnMostrarSenha, new org.netbeans.lib.awtextra.AbsoluteConstraints(1350, 390, -1, 40));
         getContentPane().add(txtSenha, new org.netbeans.lib.awtextra.AbsoluteConstraints(970, 390, 380, 40));
 
         jLabel5.setBackground(new java.awt.Color(0, 0, 0));
@@ -180,7 +202,7 @@ public class telaLogin extends javax.swing.JFrame {
     private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
         try {
             String login = txtUsuario.getText().trim();
-            String senha = txtSenha.getText();
+            String senha = new String(txtSenha.getPassword());
 
             Funcionario funcionario = loginController.entrar(login, senha);
 
@@ -228,6 +250,7 @@ public class telaLogin extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnEntrar;
+    private javax.swing.JButton btnMostrarSenha;
     private javax.swing.JCheckBox chkLembrarMe;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -236,7 +259,7 @@ public class telaLogin extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JLabel lblEsqueciSenha;
-    private javax.swing.JTextField txtSenha;
+    private javax.swing.JPasswordField txtSenha;
     private javax.swing.JTextField txtUsuario;
     // End of variables declaration//GEN-END:variables
 }

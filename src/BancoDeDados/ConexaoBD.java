@@ -8,7 +8,7 @@ public class ConexaoBD {
     private static final String DRIVER  = "org.postgresql.Driver";
     private static final String URL     = "jdbc:postgresql://localhost:5432/clickos";
     private static final String USUARIO = "postgres";
-    private static final String SENHA   = "Dpem4731";
+    private static final String SENHA   = "ClickOS";
     
     private static Connection conexao = null;
     

@@ -10,46 +10,89 @@ public class alterarSenha extends javax.swing.JPanel {
 
     private Funcionario funcionario;
     private boolean senhaAlterada = false;
+    private boolean modoRecuperacao = false;
+    private boolean senhasVisiveis = false;
+    private char echoPadrao;
     private final LoginController loginController = new LoginController();
 
     public alterarSenha() {
         initComponents();
         configurarTela();
     }
-    
+
     public alterarSenha(Funcionario funcionario) {
         this.funcionario = funcionario;
-        
+        this.modoRecuperacao = false;
+
         initComponents();
         configurarTela();
     }
-    
+
+    public alterarSenha(Funcionario funcionario, boolean modoRecuperacao) {
+        this.funcionario = funcionario;
+        this.modoRecuperacao = modoRecuperacao;
+
+        initComponents();
+        configurarTela();
+    }
+
     public boolean isSenhaAlterada() {
         return senhaAlterada;
     }
-    
+
     private void configurarTela() {
         Dimension tamanhoPopup = new Dimension(590, 460);
         setMinimumSize(tamanhoPopup);
         setPreferredSize(tamanhoPopup);
-        
+
+        echoPadrao = txtNovaSenha.getEchoChar();
+
+        if (modoRecuperacao) {
+            jLabel2.setText("Recupere sua senha");
+            jLabel3.setVisible(false);
+            txtSenhaAtual.setVisible(false);
+        }
+
+        btnMostrarSenha.addActionListener(evt -> alternarVisibilidadeSenhas());
         btnSalvar.addActionListener(evt -> salvarNovaSenha());
         btnLimpar.addActionListener(evt -> limparCampos());
     }
-    
+
+    private void alternarVisibilidadeSenhas() {
+        if (senhasVisiveis) {
+            txtSenhaAtual.setEchoChar(echoPadrao);
+            txtNovaSenha.setEchoChar(echoPadrao);
+            txtConfirmarSenha.setEchoChar(echoPadrao);
+            btnMostrarSenha.setText("Mostrar senhas");
+            senhasVisiveis = false;
+        } else {
+            txtSenhaAtual.setEchoChar((char) 0);
+            txtNovaSenha.setEchoChar((char) 0);
+            txtConfirmarSenha.setEchoChar((char) 0);
+            btnMostrarSenha.setText("Ocultar senhas");
+            senhasVisiveis = true;
+        }
+    }
+
     private void salvarNovaSenha() {
         try {
-            String senhaAtual = new String(txtSenhaAtual.getPassword());
             String novaSenha = new String(txtNovaSenha.getPassword());
             String confirmarSenha = new String(txtConfirmarSenha.getPassword());
-            
-            loginController.alterarSenha(funcionario, senhaAtual, novaSenha, confirmarSenha);
+
+            txtNovaSenha.setPreferredSize(new Dimension(283, 34));
+            txtNovaSenha.setMinimumSize(new Dimension(283, 34));
+
+            if (modoRecuperacao) {
+                loginController.recuperarSenha(funcionario, novaSenha, confirmarSenha);
+            } else {
+                String senhaAtual = new String(txtSenhaAtual.getPassword());
+                loginController.alterarSenha(funcionario, senhaAtual, novaSenha, confirmarSenha);
+            }
+
             senhaAlterada = true;
-            
             JOptionPane.showMessageDialog(this, "Senha alterada com sucesso!");
-            
+
             java.awt.Window janela = SwingUtilities.getWindowAncestor(this);
-            
             if (janela != null) {
                 janela.dispose();
             }
@@ -57,13 +100,17 @@ public class alterarSenha extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, erro.getMessage(), "Aviso", JOptionPane.WARNING_MESSAGE);
         }
     }
-    
+
     private void limparCampos() {
         txtSenhaAtual.setText("");
         txtNovaSenha.setText("");
         txtConfirmarSenha.setText("");
-        
-        txtSenhaAtual.requestFocus();
+
+        if (modoRecuperacao) {
+            txtNovaSenha.requestFocus();
+        } else {
+            txtSenhaAtual.requestFocus();
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -80,6 +127,7 @@ public class alterarSenha extends javax.swing.JPanel {
         txtSenhaAtual = new javax.swing.JPasswordField();
         txtConfirmarSenha = new javax.swing.JPasswordField();
         txtNovaSenha = new javax.swing.JPasswordField();
+        btnMostrarSenha = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
 
         setMinimumSize(new java.awt.Dimension(1550, 964));
@@ -116,6 +164,8 @@ public class alterarSenha extends javax.swing.JPanel {
 
         txtNovaSenha.addActionListener(this::txtNovaSenhaActionPerformed);
 
+        btnMostrarSenha.setText(" Mostrar Senha");
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -135,9 +185,11 @@ public class alterarSenha extends javax.swing.JPanel {
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(txtSenhaAtual, javax.swing.GroupLayout.DEFAULT_SIZE, 283, Short.MAX_VALUE)
                             .addComponent(txtNovaSenha))))
-                .addGap(0, 0, Short.MAX_VALUE))
+                .addGap(10, 10, 10)
+                .addComponent(btnMostrarSenha)
+                .addGap(0, 5, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(175, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel2)
                 .addGap(174, 174, 174))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
@@ -163,15 +215,16 @@ public class alterarSenha extends javax.swing.JPanel {
                 .addGap(22, 22, 22)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5)
-                    .addComponent(txtConfirmarSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtConfirmarSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnMostrarSenha, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(49, 49, 49)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnLimpar)
                     .addComponent(btnSalvar))
-                .addContainerGap(71, Short.MAX_VALUE))
+                .addContainerGap(70, Short.MAX_VALUE))
         );
 
-        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 540, 420));
+        add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 560, 420));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Images/planoFundo2.jpeg"))); // NOI18N
         jLabel1.setMaximumSize(new java.awt.Dimension(590, 460));
@@ -186,6 +239,7 @@ public class alterarSenha extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLimpar;
+    private javax.swing.JButton btnMostrarSenha;
     private javax.swing.JButton btnSalvar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -197,7 +251,7 @@ public class alterarSenha extends javax.swing.JPanel {
     private javax.swing.JPasswordField txtNovaSenha;
     private javax.swing.JPasswordField txtSenhaAtual;
     // End of variables declaration//GEN-END:variables
-    
+
     public static void main(String[] args) {
         java.awt.EventQueue.invokeLater(() -> {
             javax.swing.JFrame frame = new javax.swing.JFrame("Teste Alterar Senha");
@@ -209,4 +263,3 @@ public class alterarSenha extends javax.swing.JPanel {
         });
     }
 }
-

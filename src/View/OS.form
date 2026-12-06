@@ -89,9 +89,9 @@
                                       <Group type="103" groupAlignment="0" attributes="0">
                                           <Group type="102" attributes="0">
                                               <EmptySpace min="6" pref="6" max="-2" attributes="0"/>
-                                              <Component id="lblNomeCliente" min="-2" max="-2" attributes="0"/>
+                                              <Component id="txtCliente2" min="-2" max="-2" attributes="0"/>
                                               <EmptySpace min="-2" pref="10" max="-2" attributes="0"/>
-                                              <Component id="lblNomeEquipamento" min="-2" max="-2" attributes="0"/>
+                                              <Component id="txtEquipamento2" min="-2" max="-2" attributes="0"/>
                                           </Group>
                                           <Group type="102" attributes="0">
                                               <Component id="lblOrdensDeServico2" min="-2" max="-2" attributes="0"/>
@@ -119,8 +119,8 @@
                       </Group>
                       <EmptySpace max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="lblNomeCliente" alignment="3" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblNomeEquipamento" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtCliente2" alignment="3" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtEquipamento2" alignment="3" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
@@ -707,7 +707,7 @@
                 </Property>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblNomeCliente">
+            <Component class="javax.swing.JLabel" name="txtCliente2">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Arial" size="12" style="1"/>
@@ -718,7 +718,7 @@
                 <Property name="text" type="java.lang.String" value="AQUI SER&#xc1; NOME DO CLIENTE"/>
               </Properties>
             </Component>
-            <Component class="javax.swing.JLabel" name="lblNomeEquipamento">
+            <Component class="javax.swing.JLabel" name="txtEquipamento2">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Arial" size="12" style="1"/>

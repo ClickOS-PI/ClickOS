@@ -6,6 +6,7 @@ import Persistence.ClienteDAO;
 import Persistence.EquipamentoDAO;
 import Persistence.OrdemServicoDAO;
 import java.awt.Container;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -23,6 +24,7 @@ public class editarOs extends javax.swing.JPanel {
     public editarOs() {
         initComponents();
         buttonGroup1.clearSelection();
+        carregarStatus();
 
         btnCancelar.addActionListener(evt -> voltarParaOS());
     }
@@ -32,9 +34,19 @@ public class editarOs extends javax.swing.JPanel {
 
         initComponents();
         buttonGroup1.clearSelection();
+        carregarStatus();
 
         btnCancelar.addActionListener(evt -> voltarParaOS());
         carregarDados();
+    }
+
+    private void carregarStatus() {
+        cmbStatus.setModel(new DefaultComboBoxModel<>(new String[]{
+            OrdemServico.ORCAMENTO,
+            OrdemServico.ABERTA,
+            OrdemServico.EM_ANDAMENTO,
+            OrdemServico.CONCLUIDA
+        }));
     }
 
     private void carregarDados() {
@@ -57,7 +69,7 @@ public class editarOs extends javax.swing.JPanel {
             txtEquipamento.setText("--");
         }
 
-        txtStatus.setText(osAtual.getStatus());
+        cmbStatus.setSelectedItem(osAtual.getStatus());
 
         if (osAtual.getDescricaoDoProblema() != null) {
             txtRelatoCliente.setText(osAtual.getDescricaoDoProblema());
@@ -84,7 +96,11 @@ public class editarOs extends javax.swing.JPanel {
 
     private void voltarParaOS() {
         if (osAtual != null) {
-            navegarPara(new OS(osAtual));
+            if (osAtual.isConcluida()) {
+                navegarPara(new registroLocalizadoHistorico(osAtual));
+            } else {
+                navegarPara(new OS(osAtual));
+            }
         } else {
             navegarPara(new ordemServico());
         }
@@ -112,11 +128,11 @@ public class editarOs extends javax.swing.JPanel {
         txtEquipamento = new javax.swing.JLabel();
         lblRelatoCliente = new javax.swing.JLabel();
         lblStatus = new javax.swing.JLabel();
-        txtStatus = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtRelatoCliente = new javax.swing.JTextArea();
         lblCondicoesRegistradasEntrada = new javax.swing.JLabel();
         txtCondicoesRegistradasEntrada = new javax.swing.JLabel();
+        cmbStatus = new javax.swing.JComboBox<>();
         jPanel8 = new javax.swing.JPanel();
         lblNumeroOS = new javax.swing.JLabel();
         lblOrdensServico = new javax.swing.JLabel();
@@ -161,8 +177,6 @@ public class editarOs extends javax.swing.JPanel {
         lblStatus.setForeground(new java.awt.Color(66, 72, 79));
         lblStatus.setText("Status");
 
-        txtStatus.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-
         txtRelatoCliente.setBackground(new java.awt.Color(255, 255, 255));
         txtRelatoCliente.setColumns(20);
         txtRelatoCliente.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
@@ -179,6 +193,8 @@ public class editarOs extends javax.swing.JPanel {
         txtCondicoesRegistradasEntrada.setFont(new java.awt.Font("Arial", 1, 13)); // NOI18N
         txtCondicoesRegistradasEntrada.setForeground(new java.awt.Color(0, 0, 0));
         txtCondicoesRegistradasEntrada.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "(Selecione um Status)", "Orçamento", "Aberto", "Em Andamento", "Concluído" }));
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -208,8 +224,8 @@ public class editarOs extends javax.swing.JPanel {
                                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel3Layout.createSequentialGroup()
                                         .addComponent(lblStatus)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 206, Short.MAX_VALUE))
-                                    .addComponent(txtStatus, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 212, Short.MAX_VALUE))
+                                    .addComponent(cmbStatus, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                         .addGap(26, 26, 26))))
         );
         jPanel3Layout.setVerticalGroup(
@@ -228,8 +244,9 @@ public class editarOs extends javax.swing.JPanel {
                         .addComponent(txtCliente, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
                         .addComponent(lblRelatoCliente))
-                    .addComponent(txtEquipamento, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addComponent(cmbStatus, javax.swing.GroupLayout.Alignment.LEADING)
+                        .addComponent(txtEquipamento, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 29, Short.MAX_VALUE)))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -307,11 +324,6 @@ public class editarOs extends javax.swing.JPanel {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(21, 21, 21)
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(jPanel2Layout.createSequentialGroup()
-                                .addComponent(lblEditarOS)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(lblNumeroOS2)
-                                .addGap(0, 0, Short.MAX_VALUE))
                             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -320,7 +332,12 @@ public class editarOs extends javax.swing.JPanel {
                                         .addComponent(btnCancelar, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(18, 18, 18)
                                         .addComponent(btnSalvarEdicao, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                .addGap(32, 32, 32)))))
+                                .addGap(32, 32, 32))
+                            .addGroup(jPanel2Layout.createSequentialGroup()
+                                .addComponent(lblEditarOS)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(lblNumeroOS2)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
                 .addContainerGap())
         );
         jPanel2Layout.setVerticalGroup(
@@ -361,19 +378,28 @@ public class editarOs extends javax.swing.JPanel {
         }
 
         try {
-            osController.alterarRelato(osAtual, txtRelatoCliente.getText().trim());
-            JOptionPane.showMessageDialog(this, "Relato da OS atualizado com sucesso!");
+            String novoStatus = (String) cmbStatus.getSelectedItem();
+
+            if (!osAtual.isConcluida()) {
+                osController.alterarRelato(osAtual, txtRelatoCliente.getText().trim());
+            }
+
+            if (novoStatus != null && !novoStatus.equals(osAtual.getStatus())) {
+                osController.alterarStatus(osAtual, novoStatus);
+            }
+
+            JOptionPane.showMessageDialog(this, "Ordem de Serviço atualizada com sucesso!");
             voltarParaOS();
         } catch (Exception erro) {
             JOptionPane.showMessageDialog(this, erro.getMessage(), "Erro ao salvar edição", JOptionPane.ERROR_MESSAGE);
         }
     }//GEN-LAST:event_btnSalvarEdicaoActionPerformed
 
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnSalvarEdicao;
     private javax.swing.ButtonGroup buttonGroup1;
+    private javax.swing.JComboBox<String> cmbStatus;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -393,6 +419,5 @@ public class editarOs extends javax.swing.JPanel {
     private javax.swing.JLabel txtCondicoesRegistradasEntrada;
     private javax.swing.JLabel txtEquipamento;
     private javax.swing.JTextArea txtRelatoCliente;
-    private javax.swing.JLabel txtStatus;
     // End of variables declaration//GEN-END:variables
 }

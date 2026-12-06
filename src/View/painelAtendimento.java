@@ -1,42 +1,125 @@
 package View;
 
+import Controller.OrdemServicoController;
+import Model.OrdemServico;
+import Persistence.ClienteDAO;
+import Persistence.EquipamentoDAO;
+import Persistence.OrdemServicoDAO;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 public class painelAtendimento extends javax.swing.JPanel {
 
-    public static void main(String[] args) {
-    java.awt.EventQueue.invokeLater(new Runnable() {
-        public void run() {
-            javax.swing.JFrame frame = new javax.swing.JFrame("Painel de Atendimento");
+    private final ClienteDAO clienteDAO = new ClienteDAO();
+    private final EquipamentoDAO equipamentoDAO = new EquipamentoDAO();
+    private final OrdemServicoController osController = new OrdemServicoController(
+            new OrdemServicoDAO(clienteDAO, equipamentoDAO),
+            clienteDAO
+    );
 
-            frame.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
+    private List<OrdemServico> listaRecentes = new ArrayList<>();
 
-            painelAtendimento painel = new painelAtendimento();
-
-            frame.setContentPane(painel);
-            frame.setSize(1200, 700);
-            frame.setMinimumSize(new java.awt.Dimension(1000, 600));
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
-        }
-    });
-}
     public painelAtendimento() {
         initComponents();
-        
+
+        jLabel11.setText("Concluídas"); // corrige o título do 3º card
+
         btnVerTodasAsOS.addActionListener(evt -> navegarPara(new ordemServico()));
         btnConsultarClientes.addActionListener(evt -> navegarPara(new cliente()));
+
+        jTable1.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                if (evt.getClickCount() == 2) {
+                    int linha = jTable1.getSelectedRow();
+                    if (linha >= 0 && linha < listaRecentes.size()) {
+                        OrdemServico os = listaRecentes.get(linha);
+                        if (os.isConcluida()) {
+                            navegarPara(new registroLocalizadoHistorico(os));
+                        } else {
+                            navegarPara(new OS(os));
+                        }
+                    }
+                }
+            }
+        });
+
+        carregarPainel();
     }
-    
-    
+
+    private void carregarPainel() {
+        try {
+            int[] resumo = osController.resumo();
+            int totalCadastradas = resumo[0];
+            int abertasEmCurso = resumo[1] + resumo[2] + resumo[3]; // Orçamento + Aberta + Em andamento
+            int finalizadas = resumo[4]; // Concluída
+
+            jLabel13.setText(String.valueOf(totalCadastradas)); // Ordens Cadastradas
+            jLabel7.setText(String.valueOf(abertasEmCurso));    // Abertas
+            jLabel10.setText(String.valueOf(finalizadas));      // Concluídas
+
+            listaRecentes = osController.recentes(10);
+            DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+            DefaultTableModel model = new DefaultTableModel(
+                    new String[]{"Nº da OS", "Cliente", "Equipamento", "Abertura", "Status"}, 0
+            ) {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false;
+                }
+            };
+
+            for (OrdemServico os : listaRecentes) {
+                String cliente;
+                if (os.getCliente() != null) {
+                    cliente = os.getCliente().getNomeExibicao();
+                } else {
+                    cliente = "--";
+                }
+
+                String equip;
+                if (os.getEquipamento() != null) {
+                    equip = os.getEquipamento().toString();
+                } else {
+                    equip = "--";
+                }
+
+                String data;
+                if (os.getDataDeAbertura() != null) {
+                    data = os.getDataDeAbertura().format(formatoData);
+                } else {
+                    data = "--";
+                }
+
+                model.addRow(new Object[]{
+                    os.getNumeroFormatado(),
+                    cliente,
+                    equip,
+                    data,
+                    os.getStatus()
+                });
+            }
+
+            jTable1.setModel(model);
+        } catch (Exception erro) {
+            JOptionPane.showMessageDialog(this, "Erro ao carregar painel: " + erro.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
     @SuppressWarnings("unchecked")
-    
+
     private void navegarPara(javax.swing.JPanel novaTela) {
         java.awt.Container pai = javax.swing.SwingUtilities.getAncestorOfClass(menuInterativo.class, this);
-        
+
         if (pai instanceof menuInterativo) {
             ((menuInterativo) pai).mostrarTela(novaTela);
         }
     }
-    
+
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -129,7 +212,7 @@ public class painelAtendimento extends javax.swing.JPanel {
 
         jLabel11.setFont(new java.awt.Font("Arial", 1, 14)); // NOI18N
         jLabel11.setForeground(new java.awt.Color(66, 72, 79));
-        jLabel11.setText("Abertas");
+        jLabel11.setText("Finalizadas");
 
         javax.swing.GroupLayout cardOrdensCadastradas2Layout = new javax.swing.GroupLayout(cardOrdensCadastradas2);
         cardOrdensCadastradas2.setLayout(cardOrdensCadastradas2Layout);
@@ -282,9 +365,9 @@ public class painelAtendimento extends javax.swing.JPanel {
                     .addComponent(cardOrdensCadastradas3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(cardOrdensCadastradas1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(cardOrdensCadastradas2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addGap(87, 87, 87)
+                .addGap(93, 93, 93)
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(468, Short.MAX_VALUE))
+                .addContainerGap(462, Short.MAX_VALUE))
         );
 
         jPanel1.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1370, 1370));

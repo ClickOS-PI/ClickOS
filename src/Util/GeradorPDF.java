@@ -7,6 +7,7 @@ import Model.PecaOS;
 import Model.PessoaFisica;
 import Model.ServicoOS;
 import java.io.FileOutputStream;
+import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
@@ -22,63 +23,109 @@ public class GeradorPDF {
 
         DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         NumberFormat formatoMoeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
+        DecimalFormat formatoValorSemRS = new DecimalFormat("#,##0.00");
 
         PdfReader reader = new PdfReader(caminhoModelo);
         PdfStamper stamper = new PdfStamper(reader, new FileOutputStream(caminhoSaida));
         AcroFields campos = stamper.getAcroFields();
 
-        campos.setField("${NUMERO_OS}", os.getNumeroFormatado());
-        campos.setField("${STATUS}", os.getStatus());
+        String numeroSemHash;
+        if (os.getNumeroFormatado() != null) {
+            numeroSemHash = os.getNumeroFormatado().replace("#", "").trim();
+        } else {
+            numeroSemHash = String.valueOf(os.getNumeroOS());
+        }
+
+        campos.setField("NUMERO_OS", numeroSemHash);
+        campos.setField("STATUS", os.getStatus());
 
         if (os.getDataDeAbertura() != null) {
-            campos.setField("${DATA_ABERTURA}", os.getDataDeAbertura().format(formatoData));
+            campos.setField("DATA_ABERTURA", os.getDataDeAbertura().format(formatoData));
         } else {
-            campos.setField("${DATA_ABERTURA}", "--");
+            campos.setField("DATA_ABERTURA", "--");
         }
 
         if (os.getDataDePrevisao() != null) {
-            campos.setField("${DATA_PREVISAO}", os.getDataDePrevisao().format(formatoData));
+            campos.setField("DATA_PREVISTA", os.getDataDePrevisao().format(formatoData));
         } else {
-            campos.setField("${DATA_PREVISAO}", "--");
+            campos.setField("DATA_PREVISTA", "--");
         }
 
         if (os.getDataDeConclusao() != null) {
-            campos.setField("${DATA_CONCLUSAO}", os.getDataDeConclusao().format(formatoData));
+            campos.setField("DATA_CONCLUSAO", os.getDataDeConclusao().format(formatoData));
         } else {
-            campos.setField("${DATA_CONCLUSAO}", "--");
+            campos.setField("DATA_CONCLUSAO", "--");
         }
 
         Cliente cliente = os.getCliente();
         if (cliente != null) {
             String telefone = cliente.getTelefoneFormatado(cliente.getTelefone_DDD(), cliente.getTelefone_Numero());
-            campos.setField("${NOME_EXIBICAO}", cliente.getNomeExibicao());
+            campos.setField("NOME_EXIBICAO", cliente.getNomeExibicao());
             if (cliente instanceof PessoaFisica) {
-                campos.setField("${DOCUMENTO_IDENTIFICACAO}", "CPF: " + cliente.getDocumento());
+                campos.setField("DOCUMENTO_IDENTIFICACAO", "CPF: " + cliente.getDocumento());
             } else {
-                campos.setField("${DOCUMENTO_IDENTIFICACAO}", "CNPJ: " + cliente.getDocumento());
+                campos.setField("DOCUMENTO_IDENTIFICACAO", "CNPJ: " + cliente.getDocumento());
             }
-            campos.setField("${TELEFONE}", telefone);
+            campos.setField("TELEFONE", telefone);
         }
 
         Equipamento equipamento = os.getEquipamento();
         if (equipamento != null) {
-            campos.setField("${EQUIPAMENTO}", equipamento.getTipo() + " " + equipamento.getMarca() + " " + equipamento.getModelo());
-
+            campos.setField("EQUIPAMENTO", equipamento.getTipo() + " " + equipamento.getMarca() + " " + equipamento.getModelo());
             if (equipamento.getNumeroDeSerie() != null && !equipamento.getNumeroDeSerie().trim().isEmpty()) {
-                campos.setField("${NUMERO_SERIE}", equipamento.getNumeroDeSerie());
+                campos.setField("NUMERO_SERIE", equipamento.getNumeroDeSerie());
             } else {
-                campos.setField("${NUMERO_SERIE}", "--");
+                campos.setField("NUMERO_SERIE", "--");
             }
         }
 
-        campos.setField("${RELATO}", os.getDescricaoDoProblema());
-        campos.setField("${AVARIAS_NA_ENTRADA}", os.getAvariasNaEntrada());
-        campos.setField("${ITENS_RECEBIDOS}", os.getItensRecebidos());
+        if (os.getDescricaoDoProblema() != null) {
+            campos.setField("RELATO", os.getDescricaoDoProblema());
+        } else {
+            campos.setField("RELATO", "--");
+        }
+
+        if (os.getAvariasNaEntrada() != null) {
+            campos.setField("AVARIAS_NA_ENTRADA", os.getAvariasNaEntrada());
+        } else {
+            campos.setField("AVARIAS_NA_ENTRADA", "--");
+        }
+
+        if (os.getItensRecebidos() != null) {
+            campos.setField("ITENS_RECEBIDOS", os.getItensRecebidos());
+        } else {
+            campos.setField("ITENS_RECEBIDOS", "--");
+        }
 
         double valorTotal = 0;
 
         String textoServicos = "";
         String textoValorServicos = "";
+        String tecnicoPrincipal = "--";
+        if (os.getServicos() != null) {
+            for (ServicoOS servico : os.getServicos()) {
+                String nomeServico = servico.getServico().getDescricaoDoServico();
+                String nomeTecnico = "--";
+                if (servico.getTecnico() != null) {
+                    nomeTecnico = servico.getTecnico().getNomeCompleto();
+
+                    if (tecnicoPrincipal.equals("--")) {
+                        tecnicoPrincipal = nomeTecnico;
+                    }
+                }
+                String valor = formatoValorSemRS.format(servico.getValorServico());
+
+                textoServicos += "- " + nomeServico + "\nTécnico Executor: " + nomeTecnico + "\n";
+                textoValorServicos += valor + "\n";
+
+                valorTotal += servico.getValorServico();
+            }
+        }
+        campos.setFieldProperty("SERVICO_OS", "textsize", 8.5f, null);
+        campos.setFieldProperty("VALOR_SERVICO_PRATICADO", "textsize", 8.5f, null);
+        campos.setFieldProperty("PECA_OS", "textsize", 8.5f, null);
+        campos.setFieldProperty("VALOR_SUBTOTAL", "textsize", 8.5f, null);
+
         if (os.getServicos() != null) {
             for (ServicoOS servico : os.getServicos()) {
                 String nomeServico = servico.getServico().getDescricaoDoServico();
@@ -86,16 +133,22 @@ public class GeradorPDF {
                 if (servico.getTecnico() != null) {
                     nomeTecnico = servico.getTecnico().getNomeCompleto();
                 }
-                String valor = formatoMoeda.format(servico.getValorServico());
+                String valor = formatoValorSemRS.format(servico.getValorServico());
 
-                textoServicos = textoServicos + "- " + nomeServico + "\nTécnico Executor: " + nomeTecnico + "\n";
-                textoValorServicos = textoValorServicos + valor + "\n";
+                if (!textoServicos.isEmpty()) {
+                    textoServicos += "\n";
+                    textoValorServicos += "\n";
+                }
+
+                textoServicos += "- " + nomeServico + " (Téc.: " + nomeTecnico + ")";
+                textoValorServicos += valor;
 
                 valorTotal += servico.getValorServico();
             }
         }
-        campos.setField("${SERVICO_OS}", textoServicos);
-        campos.setField("${VALOR_SERVICO_PRATICADO}", textoValorServicos);
+        campos.setField("SERVICO_OS", textoServicos);
+        campos.setField("VALOR_SERVICO_PRATICADO", textoValorServicos);
+        campos.setField("TECNICO_RESPONSAVEL", "");
 
         String textoPecas = "";
         String textoValorPecas = "";
@@ -104,30 +157,32 @@ public class GeradorPDF {
                 String nomePeca = peca.getPeca().getNomeDaPeca();
                 int quantidade = peca.getQuantidade();
                 String valorUnitarioPraticado = formatoMoeda.format(peca.getValorUnitarioPraticado());
-                String subtotal = formatoMoeda.format(peca.getSubtotal());
+                String subtotal = formatoValorSemRS.format(peca.getSubtotal());
 
-                textoPecas = textoPecas + "- " + nomePeca + "\n" + quantidade + " unidade(s) a " + valorUnitarioPraticado + "\n";
-                textoValorPecas = textoValorPecas + subtotal + "\n";
+                if (!textoPecas.isEmpty()) {
+                    textoPecas += "\n";
+                    textoValorPecas += "\n";
+                }
+
+                textoPecas += "- " + nomePeca + " (" + quantidade + "x " + valorUnitarioPraticado + ")";
+                textoValorPecas += subtotal;
 
                 valorTotal += peca.getSubtotal();
             }
         }
-        campos.setField("${PECA_OS}", textoPecas);
-        campos.setField("${VALOR_SUBTOTAL}", textoValorPecas);
+        campos.setField("PECA_OS", textoPecas);
+        campos.setField("VALOR_SUBTOTAL", textoValorPecas);
+        campos.setField("SUBTOTAL", formatoValorSemRS.format(valorTotal));
 
-        String valorTotal_S = formatoMoeda.format(valorTotal);
-        campos.setField("${SUBTOTAL}", valorTotal_S);
-
-        if (os.getTermoDeRiscoAceito() == true) {
-            campos.setField("${ACEITE_TEXTO}", "Aceite registrado no atendimento.");
+        if (os.getTermoDeRiscoAceito()) {
+            campos.setField("ACEITE_TEXTO", "Aceite registrado no atendimento.");
         } else {
-            campos.setField("${ACEITE_TEXTO}", "Aceite não foi registrado no atendimento.");
+            campos.setField("ACEITE_TEXTO", "Aceite não foi registrado no atendimento.");
         }
 
-        campos.setField("${DATA_ASSINATURA}", LocalDate.now().format(formatoData));
+        campos.setField("DATA_ASSINATURA", LocalDate.now().format(formatoData));
 
         stamper.setFormFlattening(true);
-
         stamper.close();
         reader.close();
     }

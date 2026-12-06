@@ -62,15 +62,19 @@ public class OS extends javax.swing.JPanel {
         lblNumeroDaOS2.setText(osAtual.getNumeroFormatado());
 
         if (osAtual.getCliente() != null) {
-            lblCliente.setText(osAtual.getCliente().getNomeExibicao());
+            txtCliente.setText(osAtual.getCliente().getNomeExibicao());
+            txtCliente2.setText(osAtual.getCliente().getNomeExibicao());
         } else {
-            lblCliente.setText("--");
+            txtCliente.setText("--");
+            txtCliente2.setText("--");
         }
 
         if (osAtual.getEquipamento() != null) {
-            lblEquipamento.setText(osAtual.getEquipamento().toString());
+            txtEquipamento.setText(osAtual.getEquipamento().toString());
+            txtEquipamento2.setText(osAtual.getEquipamento().toString());
         } else {
-            lblEquipamento.setText("--");
+            txtEquipamento.setText("--");
+            txtEquipamento2.setText("--");
         }
 
         if (osAtual.getDataDeAbertura() != null) {
@@ -172,8 +176,8 @@ public class OS extends javax.swing.JPanel {
         txtItensRecebidos = new javax.swing.JLabel();
         txtAvarias = new javax.swing.JLabel();
         btnVoltarParaOrdensDeServico = new javax.swing.JButton();
-        lblNomeCliente = new javax.swing.JLabel();
-        lblNomeEquipamento = new javax.swing.JLabel();
+        txtCliente2 = new javax.swing.JLabel();
+        txtEquipamento2 = new javax.swing.JLabel();
 
         setToolTipText("OS");
 
@@ -451,13 +455,13 @@ public class OS extends javax.swing.JPanel {
         btnVoltarParaOrdensDeServico.setText("Voltar para ordens de serviço");
         btnVoltarParaOrdensDeServico.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        lblNomeCliente.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblNomeCliente.setForeground(new java.awt.Color(66, 72, 79));
-        lblNomeCliente.setText("AQUI SERÁ NOME DO CLIENTE");
+        txtCliente2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        txtCliente2.setForeground(new java.awt.Color(66, 72, 79));
+        txtCliente2.setText("AQUI SERÁ NOME DO CLIENTE");
 
-        lblNomeEquipamento.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        lblNomeEquipamento.setForeground(new java.awt.Color(66, 72, 79));
-        lblNomeEquipamento.setText("AQUI SERÁ NOME DO EQUIPAMENTO");
+        txtEquipamento2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        txtEquipamento2.setForeground(new java.awt.Color(66, 72, 79));
+        txtEquipamento2.setText("AQUI SERÁ NOME DO EQUIPAMENTO");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -488,9 +492,9 @@ public class OS extends javax.swing.JPanel {
                                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(jPanel2Layout.createSequentialGroup()
                                         .addGap(6, 6, 6)
-                                        .addComponent(lblNomeCliente)
+                                        .addComponent(txtCliente2)
                                         .addGap(10, 10, 10)
-                                        .addComponent(lblNomeEquipamento))
+                                        .addComponent(txtEquipamento2))
                                     .addGroup(jPanel2Layout.createSequentialGroup()
                                         .addComponent(lblOrdensDeServico2)
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -508,8 +512,8 @@ public class OS extends javax.swing.JPanel {
                     .addComponent(lblNumeroDaOS2, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblNomeCliente)
-                    .addComponent(lblNomeEquipamento))
+                    .addComponent(txtCliente2)
+                    .addComponent(txtEquipamento2))
                 .addGap(18, 18, 18)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -590,8 +594,6 @@ public class OS extends javax.swing.JPanel {
     private javax.swing.JLabel lblDadosDoAtendimento;
     private javax.swing.JLabel lblEquipamento;
     private javax.swing.JLabel lblItensRecebidos;
-    private javax.swing.JLabel lblNomeCliente;
-    private javax.swing.JLabel lblNomeEquipamento;
     private javax.swing.JLabel lblNumeroDaOS;
     private javax.swing.JLabel lblNumeroDaOS2;
     private javax.swing.JLabel lblOrdensDeServico;
@@ -603,7 +605,9 @@ public class OS extends javax.swing.JPanel {
     private javax.swing.JLabel txtAbertura;
     private javax.swing.JLabel txtAvarias;
     private javax.swing.JLabel txtCliente;
+    private javax.swing.JLabel txtCliente2;
     private javax.swing.JLabel txtEquipamento;
+    private javax.swing.JLabel txtEquipamento2;
     private javax.swing.JLabel txtItensRecebidos;
     private javax.swing.JLabel txtProblemaRelatado;
     private javax.swing.JLabel txtValorEstimado;
