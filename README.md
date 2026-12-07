@@ -84,6 +84,7 @@ ClickOS/
 ├── docs/
 │   ├── evidencias/                   # Prints de telas, testes e registros de campo
 │   ├── ClickOS_Prototipo_E7_v1.0.pdf # Protótipo navegável da solução
+│   ├── ClickOS_Relatorio_IHM_UX.pdf  # Relatório técnico de IHM, UX, auditoria e acessibilidade
 │   ├── ERS_ClickOS.pdf               # Especificação de Requisitos de Software (IEEE 830)
 │   ├── PS2_FS01_A01... e A02...      # Termo de abertura e ata de entrevista
 │   ├── PS2_FS01_E1... a E8...        # Entregas oficiais do INTEGRA (E1 a E8 - v1.0)
