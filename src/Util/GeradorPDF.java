@@ -8,9 +8,11 @@ import Model.PessoaFisica;
 import Model.ServicoOS;
 import java.io.FileOutputStream;
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Locale;
 import org.openpdf.text.pdf.AcroFields;
 import org.openpdf.text.pdf.PdfReader;
@@ -18,12 +20,28 @@ import org.openpdf.text.pdf.PdfStamper;
 
 public class GeradorPDF {
 
+    private static final int MAX_SERVICOS = 17;
+    private static final int MAX_PECAS = 17;
+
     public static void preencherPDF(OrdemServico os, String caminhoSaida) throws Exception {
         String caminhoModelo = "requisitos/MODELO_PDF.pdf";
 
+        Locale ptBR = Locale.forLanguageTag("pt-BR");
         DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        NumberFormat formatoMoeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
-        DecimalFormat formatoValorSemRS = new DecimalFormat("#,##0.00");
+        NumberFormat formatoMoeda = NumberFormat.getCurrencyInstance(ptBR);
+        DecimalFormat formatoValorSemRS = new DecimalFormat("#,##0.00", DecimalFormatSymbols.getInstance(ptBR));
+
+        List<ServicoOS> servicos = os.getServicos();
+        List<PecaOS> pecas = os.getPecas();
+
+        if (servicos != null && servicos.size() > MAX_SERVICOS) {
+            throw new IllegalArgumentException("O comprovante comporta no máximo " + MAX_SERVICOS
+                    + " serviços, mas a OS tem " + servicos.size() + ".");
+        }
+        if (pecas != null && pecas.size() > MAX_PECAS) {
+            throw new IllegalArgumentException("O comprovante comporta no máximo " + MAX_PECAS
+                    + " peças, mas a OS tem " + pecas.size() + ".");
+        }
 
         PdfReader reader = new PdfReader(caminhoModelo);
         PdfStamper stamper = new PdfStamper(reader, new FileOutputStream(caminhoSaida));
@@ -99,79 +117,42 @@ public class GeradorPDF {
 
         double valorTotal = 0;
 
-        String textoServicos = "";
-        String textoValorServicos = "";
-        String tecnicoPrincipal = "--";
-        if (os.getServicos() != null) {
-            for (ServicoOS servico : os.getServicos()) {
-                String nomeServico = servico.getServico().getDescricaoDoServico();
-                String nomeTecnico = "--";
-                if (servico.getTecnico() != null) {
-                    nomeTecnico = servico.getTecnico().getNomeCompleto();
+        if (servicos != null) {
+            for (int i = 0; i < servicos.size(); i++) {
+                ServicoOS servico = servicos.get(i);
+                int n = i + 1;
 
-                    if (tecnicoPrincipal.equals("--")) {
-                        tecnicoPrincipal = nomeTecnico;
-                    }
-                }
-                String valor = formatoValorSemRS.format(servico.getValorServico());
-
-                textoServicos += "- " + nomeServico + "\nTécnico Executor: " + nomeTecnico + "\n";
-                textoValorServicos += valor + "\n";
-
-                valorTotal += servico.getValorServico();
-            }
-        }
-        campos.setFieldProperty("SERVICO_OS", "textsize", 8.5f, null);
-        campos.setFieldProperty("VALOR_SERVICO_PRATICADO", "textsize", 8.5f, null);
-        campos.setFieldProperty("PECA_OS", "textsize", 8.5f, null);
-        campos.setFieldProperty("VALOR_SUBTOTAL", "textsize", 8.5f, null);
-
-        if (os.getServicos() != null) {
-            for (ServicoOS servico : os.getServicos()) {
                 String nomeServico = servico.getServico().getDescricaoDoServico();
                 String nomeTecnico = "--";
                 if (servico.getTecnico() != null) {
                     nomeTecnico = servico.getTecnico().getNomeCompleto();
                 }
-                String valor = formatoValorSemRS.format(servico.getValorServico());
 
-                if (!textoServicos.isEmpty()) {
-                    textoServicos += "\n";
-                    textoValorServicos += "\n";
-                }
-
-                textoServicos += "- " + nomeServico + " (Téc.: " + nomeTecnico + ")";
-                textoValorServicos += valor;
+                campos.setField("SERVICO_OS_" + n, nomeServico);
+                campos.setField("TECNICO_RESPONSAVEL_" + n, "Técnico: " + nomeTecnico);
+                campos.setField("VALOR_SERVICO_PRATICADO_" + n, formatoMoeda.format(servico.getValorServico()));
 
                 valorTotal += servico.getValorServico();
             }
         }
-        campos.setField("SERVICO_OS", textoServicos);
-        campos.setField("VALOR_SERVICO_PRATICADO", textoValorServicos);
-        campos.setField("TECNICO_RESPONSAVEL", "");
 
-        String textoPecas = "";
-        String textoValorPecas = "";
-        if (os.getPecas() != null) {
-            for (PecaOS peca : os.getPecas()) {
+        if (pecas != null) {
+            for (int i = 0; i < pecas.size(); i++) {
+                PecaOS peca = pecas.get(i);
+                int n = i + 1;
+
                 String nomePeca = peca.getPeca().getNomeDaPeca();
-                int quantidade = peca.getQuantidade();
-                String valorUnitarioPraticado = formatoMoeda.format(peca.getValorUnitarioPraticado());
-                String subtotal = formatoValorSemRS.format(peca.getSubtotal());
+                String detalhe = peca.getQuantidade() + " unidade(s) x "
+                        + formatoMoeda.format(peca.getValorUnitarioPraticado());
 
-                if (!textoPecas.isEmpty()) {
-                    textoPecas += "\n";
-                    textoValorPecas += "\n";
-                }
-
-                textoPecas += "- " + nomePeca + " (" + quantidade + "x " + valorUnitarioPraticado + ")";
-                textoValorPecas += subtotal;
+                campos.setField("PECA_OS_" + n, nomePeca);
+                campos.setField("DETALHE_PECA_" + n, detalhe);
+                campos.setField("VALOR_SUBTOTAL_" + n, formatoMoeda.format(peca.getSubtotal()));
 
                 valorTotal += peca.getSubtotal();
             }
         }
-        campos.setField("PECA_OS", textoPecas);
-        campos.setField("VALOR_SUBTOTAL", textoValorPecas);
+
         campos.setField("SUBTOTAL", formatoValorSemRS.format(valorTotal));
 
         if (os.getTermoDeRiscoAceito()) {

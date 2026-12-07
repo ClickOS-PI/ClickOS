@@ -39,6 +39,7 @@ public class servicoRealizado2 extends javax.swing.JPanel {
         txtResultadoAdicao.setEditable(false);
 
         btnVoltarOrdem.addActionListener(evt -> voltarParaOS());
+        btnRemoverItemSelecionado.addActionListener(evt -> removerPecaSelecionada());
         carregarComboPecas();
     }
 
@@ -50,6 +51,7 @@ public class servicoRealizado2 extends javax.swing.JPanel {
         txtResultadoAdicao.setEditable(false);
 
         btnVoltarOrdem.addActionListener(evt -> voltarParaOS());
+        btnRemoverItemSelecionado.addActionListener(evt -> removerPecaSelecionada());
         carregarComboPecas();
         atualizarTela();
     }
@@ -128,6 +130,26 @@ public class servicoRealizado2 extends javax.swing.JPanel {
             navegarPara(new registroLocalizadoHistorico(osAtual));
         } else {
             navegarPara(new OS(osAtual));
+        }
+    }
+
+    private void removerPecaSelecionada() {
+        if (osAtual == null) {
+            return;
+        }
+
+        int linha = tblPecasAdicionadas.getSelectedRow(); // confira o nome da sua JTable
+        if (linha < 0 || linha >= osAtual.getPecas().size()) {
+            JOptionPane.showMessageDialog(this, "Selecione uma peça na tabela para remover.", "Aviso", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        try {
+            PecaOS item = osAtual.getPecas().get(linha);
+            osController.removerPeca(osAtual, item);
+            atualizarTela();
+        } catch (Exception erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage(), "Erro ao remover peça", JOptionPane.ERROR_MESSAGE);
         }
     }
 

@@ -242,21 +242,27 @@ public class OrdemServicoDAO implements IOrdemServicoCRUD {
             throw new Exception("Erro ao consultar as ordens de serviço: " + erro.getMessage());
         }
 
+        for (OrdemServico os : lista) {
+            carregarItens(os);
+        }
+
         return lista;
     }
 
     private void carregarItens(OrdemServico os) throws Exception {
         String sqlServicos = "SELECT s.codigoDoServico, s.descricaoDoServico, s.valorServico, "
-                           + "t.codigoDoTecnico, t.nomeCompleto, t.cargo, x.valorServicoPraticado "
-                           + "FROM ServicoOS x "
-                           + "JOIN Servicos s ON s.codigoDoServico = x.codigoDoServico "
-                           + "JOIN tecnico t ON t.codigoDoTecnico = x.codigoDoTecnico "
-                           + "WHERE x.numeroOS = ? "
-                           + "ORDER BY s.descricaoDoServico";
+                + "t.codigoDoTecnico, t.nomeCompleto, t.cargo, x.valorServicoPraticado "
+                + "FROM ServicoOS x "
+                + "JOIN Servicos s ON s.codigoDoServico = x.codigoDoServico "
+                + "JOIN Tecnico t ON t.codigoDoTecnico = x.codigoDoTecnico "
+                + "WHERE x.numeroOS = ? "
+                + "ORDER BY s.descricaoDoServico";
+
         String sqlPecas = "SELECT p.codigoDaPeca, p.nomeDaPeca, p.descricaoDaPeca, p.valorUnitario, po.quantidade, po.valorUnitarioPraticado "
-                        + "FROM PecasOS po JOIN pecas p ON p.codigoDaPeca = po.codigoDaPeca "
-                        + "WHERE po.numeroOS = ? "
-                        + "ORDER BY p.nomeDaPeca";
+                + "FROM PecasOS po "
+                + "JOIN Pecas p ON p.codigoDaPeca = po.codigoDaPeca "
+                + "WHERE po.numeroOS = ? "
+                + "ORDER BY p.nomeDaPeca";
 
         try (Connection conexao = ConexaoBD.getConexao()) {
             try (PreparedStatement ps = conexao.prepareStatement(sqlServicos)) {
@@ -280,7 +286,7 @@ public class OrdemServicoDAO implements IOrdemServicoCRUD {
 
                 try (ResultSet rs = ps.executeQuery()) {
                     while (rs.next()) {
-                        Pecas peca = new Pecas(rs.getString("NomeDaPeca"), rs.getString("descricaoDaPeca"), rs.getDouble("valorUnitario"));
+                        Pecas peca = new Pecas(rs.getString("nomeDaPeca"), rs.getString("descricaoDaPeca"), rs.getDouble("valorUnitario"));
                         peca.setCodigoDaPeca(rs.getInt("codigoDaPeca"));
 
                         os.getPecas().add(new PecaOS(peca, rs.getInt("quantidade"), rs.getDouble("valorUnitarioPraticado")));

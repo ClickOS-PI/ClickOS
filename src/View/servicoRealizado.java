@@ -23,170 +23,175 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
-public class servicoRealizado extends javax.swing.JPanel {
+  
 
-    private OrdemServico osAtual;
-    private final ClienteDAO clienteDAO = new ClienteDAO();
-    private final EquipamentoDAO equipamentoDAO = new EquipamentoDAO();
-    private final OrdemServicoController osController = new OrdemServicoController(
-            new OrdemServicoDAO(clienteDAO, equipamentoDAO),
-            clienteDAO
-    );
-    private final ServicosController servicosController = new ServicosController(new ServicosDAO());
-    private final TecnicoController tecnicoController = new TecnicoController(new TecnicoDAO());
+    public class servicoRealizado extends javax.swing.JPanel {
 
-    private List<Servicos> listaServicos = new ArrayList<>();
-    private List<Tecnico> listaTecnicos = new ArrayList<>();
+        private OrdemServico osAtual;
+        private final ClienteDAO clienteDAO = new ClienteDAO();
+        private final EquipamentoDAO equipamentoDAO = new EquipamentoDAO();
+        private final OrdemServicoController osController = new OrdemServicoController(
+                new OrdemServicoDAO(clienteDAO, equipamentoDAO),
+                clienteDAO
+        );
+        private final ServicosController servicosController = new ServicosController(new ServicosDAO());
+        private final TecnicoController tecnicoController = new TecnicoController(new TecnicoDAO());
 
-    public servicoRealizado() {
-        initComponents();
-        buttonGroup1.clearSelection();
-        txtResultadoAdicao.setEditable(false);
+        private List<Servicos> listaServicos = new ArrayList<>();
+        private List<Tecnico> listaTecnicos = new ArrayList<>();
 
-        btnVoltarOrdem.addActionListener(evt -> voltarParaOS());
-        carregarCombos();
-    }
+        public servicoRealizado() {
+            initComponents();
+            buttonGroup1.clearSelection();
+            txtResultadoAdicao.setEditable(false);
 
-    public servicoRealizado(OrdemServico os) {
-        this.osAtual = os;
-
-        initComponents();
-        buttonGroup1.clearSelection();
-        txtResultadoAdicao.setEditable(false);
-
-        btnVoltarOrdem.addActionListener(evt -> voltarParaOS());
-        atualizarTela();
-        carregarCombos();
-    }
-
-    private void atualizarTela() {
-        if (osAtual == null) {
-            return;
+            btnVoltarOrdem.addActionListener(evt -> voltarParaOS());
+            btnRemoverItemSelecionado.addActionListener(evt -> removerServicoSelecionado());
+            carregarCombos();
         }
 
-        lblNumeroOS.setText(osAtual.getNumeroFormatado());
-        lblNumeroOS2.setText(osAtual.getNumeroFormatado());
+        public servicoRealizado(OrdemServico os) {
+            this.osAtual = os;
 
-        NumberFormat moeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
+            initComponents();
+            buttonGroup1.clearSelection();
+            txtResultadoAdicao.setEditable(false);
 
-        DefaultTableModel model = new DefaultTableModel(
-                new String[]{"Serviço realizado", "Realizado por", "Valor (R$)"}, 0
-        ) {
-
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-
-        for (ServicoOS servico : osAtual.getServicos()) {
-            String nomeServico;
-            if (servico.getServico() != null) {
-                nomeServico = servico.getServico().getDescricaoDoServico();
-            } else {
-                nomeServico = "--";
-            }
-
-            String nomeTecnico;
-            if (servico.getTecnico() != null) {
-                nomeTecnico = servico.getTecnico().getNomeCompleto();
-            } else {
-                nomeTecnico = "--";
-            }
-
-            model.addRow(new Object[]{
-                nomeServico,
-                nomeTecnico,
-                moeda.format(servico.getValorServico())
-            });
-        }
-
-        tblServicoAdicionado.setModel(model);
-
-        String resumo = "Serviços " + moeda.format(osAtual.getTotalServicos())
-                + " + Peças " + moeda.format(osAtual.getTotalPecas())
-                + " | Total estimado " + moeda.format(osAtual.calcularTotal());
-        txtResultadoAdicao.setText(resumo);
-
-        boolean editavel = !osAtual.isConcluida();
-        btnAdicionarOS.setEnabled(editavel);
-        btnRemoverItemSelecionado.setEnabled(editavel);
-    }
-
-    private void carregarCombos() {
-        try {
-            listaServicos = servicosController.listar();
-
-            DefaultComboBoxModel<String> modelServicos = new DefaultComboBoxModel<>();
-            modelServicos.addElement("Selecione um serviço...");
-
-            for (Servicos servico : listaServicos) {
-                modelServicos.addElement(servico.getDescricaoDoServico());
-            }
-
-            cmbSelecioneUmServico.setModel(modelServicos);
-        } catch (Exception erro) {
-            JOptionPane.showMessageDialog(this, "Erro ao carregar serviços: " + erro.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
-        }
-
-        try {
-            listaTecnicos = tecnicoController.listar();
-
-            DefaultComboBoxModel<String> modelTecnicos = new DefaultComboBoxModel<>();
-            modelTecnicos.addElement("Selecione um técnico...");
-
-            for (Tecnico tecnico : listaTecnicos) {
-                modelTecnicos.addElement(tecnico.getNomeCompleto());
-            }
-
-            cmbSelecioneUmTecnico.setModel(modelTecnicos);
-        } catch (Exception erro) {
-            JOptionPane.showMessageDialog(this, "Erro ao carregar técnicos: " + erro.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    private void voltarParaOS() {
-        if (osAtual == null) {
-            navegarPara(new ordemServico());
-            return;
-        }
-
-        if (osAtual.isConcluida()) {
-            navegarPara(new registroLocalizadoHistorico(osAtual));
-        } else {
-            navegarPara(new OS(osAtual));
-        }
-    }
-
-    private void navegarPara(JPanel novaTela) {
-        Container pai = SwingUtilities.getAncestorOfClass(menuInterativo.class, this);
-        if (pai instanceof menuInterativo) {
-            ((menuInterativo) pai).mostrarTela(novaTela);
-        }
-    }
-
-    private void jButton7ActionPerformed(java.awt.event.ActionEvent evt) {
-        if (osAtual == null) {
-            return;
-        }
-
-        int linha = tblServicoAdicionado.getSelectedRow();
-        if (linha < 0 || linha >= osAtual.getServicos().size()) {
-            JOptionPane.showMessageDialog(this, "Selecione um serviço na tabela para remover.", "Aviso", JOptionPane.WARNING_MESSAGE);
-            return;
-        }
-
-        try {
-            ServicoOS item = osAtual.getServicos().get(linha);
-
-            osController.removerServico(osAtual, item);
+            btnVoltarOrdem.addActionListener(evt -> voltarParaOS());
+            btnRemoverItemSelecionado.addActionListener(evt -> removerServicoSelecionado());
+            carregarCombos();
             atualizarTela();
-        } catch (Exception erro) {
-            JOptionPane.showMessageDialog(this, erro.getMessage(), "Erro ao remover serviço", JOptionPane.ERROR_MESSAGE);
         }
-    }
 
-    @SuppressWarnings("unchecked")
+        private void atualizarTela() {
+            if (osAtual == null) {
+                return;
+            }
+
+            lblNumeroOS.setText(osAtual.getNumeroFormatado());
+            lblNumeroOS2.setText(osAtual.getNumeroFormatado());
+
+            NumberFormat moeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
+
+            DefaultTableModel model = new DefaultTableModel(
+                    new String[]{"Serviço realizado", "Realizado por", "Valor (R$)"}, 0
+            ) {
+
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false;
+                }
+            };
+
+            for (ServicoOS servico : osAtual.getServicos()) {
+                String nomeServico;
+                if (servico.getServico() != null) {
+                    nomeServico = servico.getServico().getDescricaoDoServico();
+                } else {
+                    nomeServico = "--";
+                }
+
+                String nomeTecnico;
+                if (servico.getTecnico() != null) {
+                    nomeTecnico = servico.getTecnico().getNomeCompleto();
+                } else {
+                    nomeTecnico = "--";
+                }
+
+                model.addRow(new Object[]{
+                    nomeServico,
+                    nomeTecnico,
+                    moeda.format(servico.getValorServico())
+                });
+            }
+
+            tblServicoAdicionado.setModel(model);
+
+            String resumo = "Serviços " + moeda.format(osAtual.getTotalServicos())
+                    + " + Peças " + moeda.format(osAtual.getTotalPecas())
+                    + " | Total estimado " + moeda.format(osAtual.calcularTotal());
+            txtResultadoAdicao.setText(resumo);
+
+            boolean editavel = !osAtual.isConcluida();
+            cmbSelecioneUmServico.setEnabled(editavel);
+            cmbSelecioneUmTecnico.setEnabled(editavel);
+            btnAdicionarOS.setEnabled(editavel);
+            btnRemoverItemSelecionado.setEnabled(editavel);
+        }
+
+        private void carregarCombos() {
+            try {
+                listaServicos = servicosController.listar();
+
+                DefaultComboBoxModel<String> modelServicos = new DefaultComboBoxModel<>();
+                modelServicos.addElement("Selecione um serviço...");
+
+                for (Servicos servico : listaServicos) {
+                    modelServicos.addElement(servico.getDescricaoDoServico());
+                }
+
+                cmbSelecioneUmServico.setModel(modelServicos);
+            } catch (Exception erro) {
+                JOptionPane.showMessageDialog(this, "Erro ao carregar serviços: " + erro.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+            }
+
+            try {
+                listaTecnicos = tecnicoController.listar();
+
+                DefaultComboBoxModel<String> modelTecnicos = new DefaultComboBoxModel<>();
+                modelTecnicos.addElement("Selecione um técnico...");
+
+                for (Tecnico tecnico : listaTecnicos) {
+                    modelTecnicos.addElement(tecnico.getNomeCompleto());
+                }
+
+                cmbSelecioneUmTecnico.setModel(modelTecnicos);
+            } catch (Exception erro) {
+                JOptionPane.showMessageDialog(this, "Erro ao carregar técnicos: " + erro.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+
+        private void voltarParaOS() {
+            if (osAtual == null) {
+                navegarPara(new ordemServico());
+                return;
+            }
+
+            if (osAtual.isConcluida()) {
+                navegarPara(new registroLocalizadoHistorico(osAtual));
+            } else {
+                navegarPara(new OS(osAtual));
+            }
+        }
+
+        private void navegarPara(JPanel novaTela) {
+            Container pai = SwingUtilities.getAncestorOfClass(menuInterativo.class, this);
+            if (pai instanceof menuInterativo) {
+                ((menuInterativo) pai).mostrarTela(novaTela);
+            }
+        }
+
+        private void removerServicoSelecionado() {
+            if (osAtual == null) {
+                return;
+            }
+
+            int linha = tblServicoAdicionado.getSelectedRow();
+            if (linha < 0 || linha >= osAtual.getServicos().size()) {
+                JOptionPane.showMessageDialog(this, "Selecione um serviço na tabela para remover.", "Aviso", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+
+            try {
+                ServicoOS item = osAtual.getServicos().get(linha);
+                osController.removerServico(osAtual, item);
+                atualizarTela();
+            } catch (Exception erro) {
+                JOptionPane.showMessageDialog(this, erro.getMessage(), "Erro ao remover serviço", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+
+        @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -433,21 +438,21 @@ public class servicoRealizado extends javax.swing.JPanel {
             return;
         }
 
-        int idxServico = cmbSelecioneUmTecnico.getSelectedIndex();
-        int idxTecnico = cmbSelecioneUmTecnico.getSelectedIndex();
+        int indiceServico = cmbSelecioneUmServico.getSelectedIndex();
+        int indiceTecnico = cmbSelecioneUmTecnico.getSelectedIndex();
 
-        if (idxServico <= 0 || idxTecnico <= 0) {
+        if (indiceServico <= 0 || indiceTecnico <= 0) {
             JOptionPane.showMessageDialog(this, "Selecione o serviço realizado e o técnico responsável.", "Campos obrigatórios", JOptionPane.WARNING_MESSAGE);
             return;
         }
 
         try {
-            Servicos servicoSelecionado = listaServicos.get(idxServico - 1);
-            Tecnico tecnicoSelecionado = listaTecnicos.get(idxTecnico - 1);
+            Servicos servicoEscolhido = listaServicos.get(indiceServico - 1);
+            Tecnico tecnicoEscolhido = listaTecnicos.get(indiceTecnico - 1);
 
-            osController.adicionarServico(osAtual, servicoSelecionado, tecnicoSelecionado);
+            osController.adicionarServico(osAtual, servicoEscolhido, tecnicoEscolhido);
             cmbSelecioneUmServico.setSelectedIndex(0);
-            cmbSelecioneUmServico.setSelectedIndex(0);
+            cmbSelecioneUmTecnico.setSelectedIndex(0);
 
             atualizarTela();
         } catch (Exception erro) {
